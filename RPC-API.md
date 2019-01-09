@@ -178,6 +178,7 @@ Returns a list of block hashes which have not yet been received by these account
 
 - Parameters:
 	- `[]string` : addresses
+	- `int` : get the maximum number of pending for each address
 - Returns:
   - `map` 
     - `key`:address
@@ -196,7 +197,7 @@ Request:
   "id":3,
   "method":"qlcclassic_accountsPending",
   "params":  [["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw"
-,"qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"]]
+,"qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"],10]
 }
 ```
 Response:
