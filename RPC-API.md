@@ -103,7 +103,7 @@ Response:
 
 # AccountHistoryTopn
 
-Returns blocks of the account, each token blocks amount up to n
+Returns blocks of the account, blocks amount of each token of the account up to n
 
 - Parameters:
   - `string` : address
