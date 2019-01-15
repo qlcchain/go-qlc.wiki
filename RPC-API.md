@@ -103,16 +103,13 @@ Response:
 
 # AccountHistoryTopn
 
-Returns the  top of  blocks of the account
+Returns blocks of the account, each token blocks amount up to n
 
 - Parameters:
   - `string` : address
   - `int`: get the maximum number of blocks
 - Returns:
-  - `array`  blockinfos,  the blockinfo is a `map`
-     - `block`:  base info of the block
-     - `subType`: the sub type of the block, include `send`,`receive`,`open`,`change`
-     - `tokenName`: the token name of the block
+  - `array`  blockinfos
 
 - Example:
 
@@ -135,41 +132,40 @@ Response:
   "id": 1,
   "result": [
     {
-      "block": {
-        "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
-        "balance": "3000000",
-        "link": "74df7928b18dcd45b58bcbcc56033c926a9c17ff242b013ed3f35085b3195e10",
-        "representative": "qlc_3cuo5tmfnarrbq63wa7x4733zgxqqf86camh8otciqzrre4ep88yo674ytax",
-        "type": "State",
-        "address": "qlc_3cuo5tmfnarrbq63wa7x4733zgxqqf86camh8otciqzrre4ep88yo674ytax",
-        "previous": "9a27f5a919f57145cf8dda8b852eebcff0b22963e6eab692b6d15e80e6d307a4",
-        "extra": "0000000000000000000000000000000000000000000000000000000000000000",
-        "work": "00000000003999fb",
-        "signature": "104ca93d9d87da2087f1334c8269e4c3a57c13e8a2ee15d8e1e6925772a67d4401f0c3fab88d88191fbda83c975cecd51ea5736f50fb207dd16d5e239f99140c"
-      },
-      "subType": "send",
-      "tokenName": "QLC"
+      "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
+      "balance": "6000000",
+      "link": "0000000000000000000000000000000000000000000000000000000000000000",
+      "representative": "qlc_1t7yczfb1dzbsxs4pxis8nhsqwm5w97sstcourfqntiujkt8gnffsc4sry89",
+      "type": "State",
+      "address": "qlc_1t7yczfb1dzbsxs4pxis8nhsqwm5w97sstcourfqntiujkt8gnffsc4sry89",
+      "previous": "4e805af709013d3a35bcb32f22ef9249dcc760ed86c6d7757f16ce96865be317",
+      "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+      "work": "0000000000ab567f",
+      "signature": "37ba87de05d03895fcac296e2739e2f9fb8c612e97f97934271a6c9ef03b306caeb09eea8be4d0a14de6c38f3799efb63e18031a449b6073609db547604b1704",
+      "subType": "change",
+      "tokenName": "QLC",
+      "amount": "0",
+      "hash": "203042e945be24f6c177846ad101a3f9e829e7f1d314bad323578508af23dd28"
     },
     {
-      "block": {
-        "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
-        "balance": "6000000",
-        "link": "dbe0c5d6331a4f8f08e95169b24e3cbf0d043c3988496d26c5e8653a2020e571",
-        "representative": "qlc_1x8zh6nd55gfaptrqkyecr3ms6mcmidzyb3d16zf9wtiipsjkqiie6saqs1q",
-        "type": "State",
-        "address": "qlc_3cuo5tmfnarrbq63wa7x4733zgxqqf86camh8otciqzrre4ep88yo674ytax",
-        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
-        "extra": "0000000000000000000000000000000000000000000000000000000000000000",
-        "work": "0000000000067ee7",
-        "signature": "c78d688bba693f2cbb3fe1b3fc78216f23df7e786d6d005ca723822fcb85aec78192273e1b8b2904af47595d888930b18ba69ec98f3c5114f868571b97fc800f"
-      },
-      "subType": "open",
-      "tokenName": "QLC"
+      "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
+      "balance": "3000000",
+      "link": "f78f4046f2e8a2c50ea99593509ceadeb2cfe7b8f82921f01fe640cae6d2f2a2",
+      "representative": "qlc_1t7yczfb1dzbsxs4pxis8nhsqwm5w97sstcourfqntiujkt8gnffsc4sry89",
+      "type": "State",
+      "address": "qlc_1t7yczfb1dzbsxs4pxis8nhsqwm5w97sstcourfqntiujkt8gnffsc4sry89",
+      "previous": "203042e945be24f6c177846ad101a3f9e829e7f1d314bad323578508af23dd28",
+      "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+      "work": "000000000113d819",
+      "signature": "73613d33e2a911c48841c55956e8fca8da5081cf84411e6935e212a577b7581ee7ed2dafcc72d8a7e1e4992bab2a533c823b92f249a2dfe0b68cf4d1341dd701",
+      "subType": "send",
+      "tokenName": "QLC",
+      "amount": "3000000",
+      "hash": "36d5c9447ce1541581a6d35287da17c5736a482d0cff19d500994eb33d99b0d7"
     }
   ]
 }
 ```
-
 
 
 # AccountsPending
@@ -232,7 +228,6 @@ Response:
 }
 ```
 
-
 # AccountInfo
 
 Returns accountmeta info of account
@@ -247,7 +242,6 @@ Returns accountmeta info of account
 - Example:
 
 Request:
-
 
 ```json
 {
@@ -331,10 +325,7 @@ Return blockinfos by  blocks hash
 
   - `[]string` : blocks hash
 - Returns:
-   - `array` blockinfos,  the blockinfo is a `map`
-   	- `block`:  base info of the block
-   	- `subType`: the sub type of the block, default is `state`
-   	- `tokenName`: the token name of  token in the block
+   - `array` blocks  info
 
 - Example:
 
@@ -357,50 +348,53 @@ Response:
   "id": 1,
   "result": [
     {
-      "block": {
-        "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
-        "balance": "59800000000000000",
-        "link": "94e3cd652c5bd3a6bb40d8b9084c959e63f33457a26bbba4e1c323040571b29e",
-        "representative": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
-        "type": "State",
-        "address": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
-        "previous": "2636429d3e3959987c6fccb400070478bd0fa555563210a175854900f649a105",
-        "extra": "0000000000000000000000000000000000000000000000000000000000000000",
-        "work": "00000000007d393f",
-        "signature": "39579e233f8731aaa85cc81d9bf4f176c38cbca66e53a9e1f022f5e0d66195698d7cdba0249625797220c3a2e77e77a0ac1452f487e7f66787938898590f5108"
-      },
-      "subType": "state",
-      "tokenName": "QLC"
+      "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
+      "balance": "4000000",
+      "link": "7d3a38d3f52ab1a3e2e3219bece6acf9f1d71220a4a66e4610f83b5d7e2d5d29",
+      "representative": "qlc_1wzkyq3pc4oy6sqbgpekf6jws5ygk3iaanmuic4s1448zeoz885hypprimkk",
+      "type": "State",
+      "address": "qlc_1wzkyq3pc4oy6sqbgpekf6jws5ygk3iaanmuic4s1448zeoz885hypprimkk",
+      "previous": "7f22b5987e351ce80b62733c3d5faec362662db48911fcfc743e582c3e5ee40c",
+      "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+      "work": "000000000231bcb5",
+      "signature": "74445c50533d2cbb93f218fa3c04b2a7d8b9f85dcfa97e6f47ef7bd1d8850a143912a3a7be36ecba0fd1f3ca23d1a3dcf15397588720d096c24155ea403a110a",
+      "subType": "send",
+      "tokenName": "QLC",
+      "amount": "6000000",
+      "hash": "3c1253c7c31f94d2de5dfa8639c540e810c1b0d2b6b5e5fcbf04f667ad8dd432"
     },
     {
-      "block": {
-        "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
-        "balance": "4000000",
-        "link": "ab751ea6da23184dc81e20bd11421fbbb7bb4c45226f3574a85ff8c304cb18de",
-        "representative": "qlc_1x8zh6nd55gfaptrqkyecr3ms6mcmidzyb3d16zf9wtiipsjkqiie6saqs1q",
-        "type": "State",
-        "address": "qlc_1x8zh6nd55gfaptrqkyecr3ms6mcmidzyb3d16zf9wtiipsjkqiie6saqs1q",
-        "previous": "80b623ff1662bda824c048c359820acd3ee76e28d3742cae6acfb2fd1f855290",
-        "extra": "0000000000000000000000000000000000000000000000000000000000000000",
-        "work": "0000000000a81989",
-        "signature": "0f22bfba4f80ef2a949e1927360b165f38c4e5e51c4a7c8061a20059781aa05ea824e0630e0bc4e020516ec19d7b26f9632364d417ffbbe12cc1ae77880d4309"
-      },
-      "subType": "state",
-      "tokenName": "QLC"
+      "token": "9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914",
+      "balance": "6000000",
+      "link": "0000000000000000000000000000000000000000000000000000000000000000",
+      "representative": "qlc_1zbt95bzccojnhjg8aeuxmmcsyhjtwb43b78fs533y3udoz4tqbbfutm4r7q",
+      "type": "State",
+      "address": "qlc_1zbt95bzccojnhjg8aeuxmmcsyhjtwb43b78fs533y3udoz4tqbbfutm4r7q",
+      "previous": "96ca1256926b407a48eb9d45cfb96ed42e264eec78527db77c7bf4fc3815faaf",
+      "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+      "work": "0000000000447701",
+      "signature": "fea7167fbd9e010321463bab89adfb2ddb6adf1a160c2b97d76b3aef2d6ba44db62ac02f6b8bb2891a5c5120508413f20e1c7dec567ea169f3e31934aae4b605",
+      "subType": "change",
+      "tokenName": "QLC",
+      "amount": "0",
+      "hash": "35db29e4022cca1416f7b2327e9965d3e399b9f8a9b7bf7b712a0217bc34afc6"
     }
   ]
 }
 ```
 
+
+
 # Process
+
 
 check block and ledger process by the block
 
 - Parameters:
-	- `object` : the block base info
+  - `object` : the block base info
 - Returns:
-  	- `int` : `0` represent  success   , others represent fail
-  
+   - `string` : hash of the block
+
 - Example:
 
 Request:
@@ -425,17 +419,18 @@ Request:
         }
     ]
 }
+
 ```
+
 Response:
 
 ```json
 {
   "jsonrpc": "2.0",
   "id": 3,
-  "result": 0
+  "result": "7f22b5987e351ce80b62733c3d5faec362662db48911fcfc743e582c3e5ee40c"
 }
 ```
-
 
 # Tokens
 
