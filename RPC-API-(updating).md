@@ -79,7 +79,7 @@ Request:
 {
   "jsonrpc": "2.0",
   "id":3,
-  "method":"account_publicKey",
+  "method":"account_forPublicKey",
   "params":["3068BB1CA04525BB0E416C485FE6A67FD52540227D267CC8B6E8DA958A7FA039"]
 }
 ```
