@@ -492,7 +492,12 @@ Returns a list of block hashes which have not yet been received by these account
   - `[]string` : addresses
   - `int` : get the maximum number of pending for each address
 - Returns:
-  - pending info  for each token in each account
+  - pending info  for each token in each account, means:
+    - `tokenName` : name of the token
+    - `source` : address of the sender
+    - `amount` : amount of transaction
+    - `type` : type of the token
+    - `hash` : hash of send block 
 - Example:
 
 Request:
@@ -577,8 +582,6 @@ Response:
 ## BlockAccount
 
 Returns the account containing block
-
-Returns the number of accounts in the ledger
 
 - Parameters: 
   - `string` : the block hash
@@ -794,7 +797,7 @@ Returns a consecutive list of block hashes in the account chain starting at bloc
 
 - Parameters:
   - `string` : block hash
-  - `int`: get the maximum number of blocks
+  - `int`: get the maximum number of blocks, if set n to -1,  will list blocks to open block
 - Returns:
   - `[]string`  block hashes
 - Example:
@@ -855,6 +858,37 @@ Response:
         "qlc_11c1qw1u3fmjyhjbmfq5r7hr1q87wgtwzo1fso81eo9rccatq47gkjodgwsj": "10000000",
         "qlc_11eff13siqpwnuyiatpnopwpghn1cys9yrk9yiacxoy5e3ezpzgscbnfpwqx": "20000000000"
     }
+}
+```
+
+## DelegatorsCount
+
+Get number of delegators for a specific representative account
+
+- Parameters:
+  - `string` : address
+- Returns:
+  - `int` :   number of delegators  for the account
+- Example:
+
+Request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id":1,
+  "method":"ledger_delegatorsCount",
+  "params":  ["qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"]
+}
+```
+
+Response:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result":3
 }
 ```
 
@@ -1018,37 +1052,6 @@ Response:
 }
 ```
 
-## DelegatorsCount
-
-Get number of delegators for a specific representative account
-
-- Parameters:
-  - `string` : address
-- Returns:
-  - `int` :   number of delegators  for the account
-- Example:
-
-Request:
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id":1,
-  "method":"ledger_delegatorsCount",
-  "params":  ["qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"]
-}
-```
-
-Response:
-
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "result":3
-}
-```
-
 ## Process 
 
 check block and ledger process by the block
@@ -1098,7 +1101,7 @@ Response:
 Returns a list of pairs of representative and its voting weight
 
 - Parameters: 
-  - `bool` : sorting, it is a `optional` parameter, if not set , will return representatives randomly, if set true,  will sorting represetntative balance in descending order
+  - `bool` : sorting, it is a `optional` parameter, if not set  or set `false`, will return representatives randomly, if set `true`,  will sorting represetntative balance in descending order
 - Returns:
   - each representative and its voting weight
 - Example:
@@ -1111,7 +1114,8 @@ Request:
 {
   "jsonrpc": "2.0",
   "id":2,
-  "method":"ledger_representatives"
+  "method":"ledger_representatives",
+  "params": []
 }
 ```
 
@@ -1119,13 +1123,22 @@ Response:
 
 ```json
 {
-    "jsonrpc": "2.0",
-    "id": 2,
-    "result": {
- "qlc_3s1agkbw6osftnodbcu9otawgdhz6q74xzpgsu641qzjgs8qdqfujim3z7ii": "82237000000000",
- "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic": "100",
- "qlc_3ajyep41dot83n8ctkis6w6797gn79tsh8iq3bqnrbpj44mqhj95n75cio4h": "3099990"
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": [
+    {
+      "address": "qlc_15ouo5bij3yrcszfwhwptczk9ghf744ii3z7qis7rn1dpfs97bacito63gae",
+      "balance": "7000000"
+    },
+    {
+      "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+      "balance": "1000000000300"
+    },
+    {
+      "address": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+      "balance": "10000000020"
     }
+  ]
 }
 ```
 
@@ -1146,13 +1159,22 @@ Response:
 
 ```json
 {
-    "jsonrpc": "2.0",
-    "id": 2,
-    "result": {
- "qlc_3s1agkbw6osftnodbcu9otawgdhz6q74xzpgsu641qzjgs8qdqfujim3z7ii": "382237000000000",
- "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic": "3099990",
- "qlc_3ajyep41dot83n8ctkis6w6797gn79tsh8iq3bqnrbpj44mqhj95n75cio4h": "10"
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": [
+    {
+      "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+      "balance": "1000000000300"
+    },
+    {
+      "address": "qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5",
+      "balance": "20000000001"
+    },
+    {
+      "address": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+      "balance": "10000000020"
     }
+  ]
 }
 ```
 
@@ -1253,9 +1275,9 @@ Response:
 
 
 
-## GetBalance
+## GetBalances
 
-Returns balance  for each account of the wallet 
+Returns balance  for each token of the wallet 
 
 - Parameters: 
   - `string` : master address of the wallet
@@ -1270,7 +1292,7 @@ Request:
 {
     "jsonrpc": "2.0",
     "id": 2,
-    "method": "wallet_getBalance",
+    "method": "wallet_getBalances",
 }
 ```
 
@@ -1331,7 +1353,7 @@ Generate new seed
 
 - Parameters: `null`
 - Returns:
-  - `string`  seed
+  - `string` hex string for seed 
 - Example:
 
 Request:
@@ -1360,7 +1382,7 @@ Create new wallet and Returns the master address
 
 - Parameters: 
   - `string` : passphrase
-  - `string` : seed , it is a **optional** parameter, if not set, will create seed randomly
+  - `string` : hex string for seed , it is a **optional** parameter, if not set, will create seed randomly
 - Returns:
   - `Address` : master address of  the wallet
 - Example
