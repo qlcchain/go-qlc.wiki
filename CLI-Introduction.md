@@ -17,10 +17,10 @@ $ gqlc wallet import --seed 1234567890123456789012345678901234567890123456789012
 
 - feature：start server
 - parameters：
-  - --config     path for config file
+  - --config     path for config file  (default is null)
   - --account   wallet address,if is nil,just run a node
-  - --password   password for wallet
-  - --profile  enable profile
+  - -- password   password for wallet
+  - -- profile  enable profile
 - example：
 
 ```shell
@@ -34,11 +34,10 @@ $ gqlc  --config /Users/qlc/GQlcchain/qlc.json --account qlc_3c6ezoskbkgajq8f89n
 ## blockcount
 
 - feature：returns the total number of blocks in the database
-- parameters：null
 - example：
 
 ```shell
-$ gqlc blockcount
+$ gqlcc blockcount
 
 total block count is : 15
 ```
@@ -52,11 +51,11 @@ total block count is : 15
   - --from     send account private key
   - --to      receive accounts
   - --amount   send amount
-  - --token    token hash for send action (default is hash for QLC)
+  - --token    token name for send action (default is  QLC)
 - example：
 
 ```shell
-$ gqlc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to [qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11] --amount 100000  --token 9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914
+$ gqlcc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to [qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11] --amount 100000  --token QLC
 ```
 
 
@@ -72,7 +71,7 @@ $ gqlc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b61672
 - example：
 
 ```
-$ gqlc batchseeds --count 100 --begin 1 --end 100 --path /Users/qlc/GQlcchain/seeds.txt
+$ gqlcc batchseeds --count 100 --begin 1 --end 100 --path /Users/qlc/GQlcchain/seeds.txt
 ```
 
 
@@ -84,9 +83,8 @@ $ gqlc batchseeds --count 100 --begin 1 --end 100 --path /Users/qlc/GQlcchain/se
   - --address    address for accounts
 - example：
 
-```
-$ gqlc balance --address ["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw"
-,"qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"]
+```shell
+$ gqlcc balance --address [qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw,qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic]
 ```
 
 
@@ -99,7 +97,7 @@ $ gqlc balance --address ["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p
 
   - --from     send account private key
   - --to     receive account
-  - --token     token hash for send action (default is hash for QLC)
+  - --token     token name for send action (default is  QLC)
   - --amount     send amount 
 
 
@@ -107,7 +105,7 @@ $ gqlc balance --address ["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p
 
 
 ```shell
-$ gqlc send --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to qlc_1uxmmpagxqoeupatnj9a9qohtx83ezsrcnzs9znycih5uneeopdqj9s9ct6s --amount 10000 --pwd 123456
+$ gqlcc send --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to qlc_1uxmmpagxqoeupatnj9a9qohtx83ezsrcnzs9znycih5uneeopdqj9s9ct6s --amount 10000 --pwd 123456
 ```
 
 
@@ -116,12 +114,10 @@ $ gqlc send --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f52
 
 - feature：get performance time
 
-- parameters：nil
-
 - example：
 
 ```shell
-$ gqlc performance
+$ gqlcc performance
 ```
 
 
@@ -129,12 +125,11 @@ $ gqlc performance
 
 ## tokens
 - feature：returns the tokens list for QLCChain
-- parameters：null
 - example：
 
 
-```
-$ gqlc tokens
+```shell
+$ gqlcc tokens
 
 TokenId:9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914  TokenName:QLC  TokenSymbol:QLC  TotalSupply:60000000000000000  Decimals:8  Owner:qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic
 TokenId:02acb4a0e87c1fdd09b794a317ccaa6eddcb143c5fa0139f6fe145e9d94fcb17  TokenName:QN1  TokenSymbol:QN1  TotalSupply:70000000000000000  Decimals:8  Owner:qlc_1uudbhpenjr1ii3k4ah9kax8f5f1qh3tt9qirjkj9mghew61qkfibw4haxtc
@@ -144,12 +139,11 @@ TokenId:3b32f29885c04d9931319a8a564692880f68d1310a4ed527dd65bfd87896e8e4  TokenN
 ## version
 
 - feature：returns the version info
-- parameters：null
 - example：
 
 
 ```
-$ gqlc version
+$ gqlcc version
 
 current version is : 1
 ```
@@ -166,7 +160,7 @@ current version is : 1
 
 
 ```shell
-$ gqlc account --seed 1234567890123456789012345678901234567890123456789012345678901234  --count 10
+$ gqlcc account --seed 1234567890123456789012345678901234567890123456789012345678901234  --count 10
 ```
 
 
@@ -179,12 +173,12 @@ $ gqlc account --seed 1234567890123456789012345678901234567890123456789012345678
 
 
 ```
-$ gqlc wallet create
+$ gqlcc wallet create
 ```
 
 
 
-## wallet changepwd
+## wallet changepassword
 
 - feature：change wallet password
 - parameters:
@@ -195,7 +189,7 @@ $ gqlc wallet create
 
 
 ```
-$ gqlc wallet changepwd --pwd 123456 --newpwd 654321
+$ gqlcc wallet changepwd --pwd 123456 --newpwd 654321
 ```
 
 
@@ -211,7 +205,7 @@ $ gqlc wallet changepwd --pwd 123456 --newpwd 654321
 
 
 ```
-$ gqlc wallet list
+$ gqlcc wallet list
 ```
 
 ## wallet remove
@@ -223,5 +217,5 @@ $ gqlc wallet list
 
 
 ```
-$ gqlc wallet remove
+$ gqlcc wallet remove
 ```
