@@ -1,196 +1,244 @@
-# go-qlc    CLI    Introduction
+# Server
 
-## go-qlc  builds  the  underlying  architecture  of   cli  with `cobra`
+## import account
 
-### Commands
+- feature：start server by account and password
+- parameters：
+  - --address    wallet address
+  - --pwd    password for wallet
+- example：
 
-- ### `bc`
+```shell
+$ go run main.go import account --address qlc_3795sokkrpymntxn3p7s338bd9m5yet7hamdqgkg5is51i4q5enyy65rh67c --pwd 12345
+```
 
-  - feature：returns the total number of blocks in the database
+## import config
 
-  - parameters：this command does not need to have flag
+- feature：start server by config file
+- parameters：
+  - --path     path for config file
+- example：
 
-  - example:
-
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go bc
-    total block count is : 15
-    ```
-
+```shell
+$ go run main.go import config --path /Users/qlc/GQlcchain/qlc.json
+```
 
 
-- ### `send`
 
-  - feature：send transaction
+# Client
 
-  - parameters：
+## blockcount
 
-    - -f：send account
-    - -t：receive account
-    - -k：token hash for send action
-    - -m：send amount
-    - -p：password for account
+- feature：returns the total number of blocks in the database
+- parameters：null
+- example：
 
-  - example：
+```shell
+$ go run main.go blockcount
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go send -f qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic -t qlc_1uxmmpagxqoeupatnj9a9qohtx83ezsrcnzs9znycih5un
-    eeopdqj9s9ct6s -m 100 -p 123
-    ```
+total block count is : 15
+```
 
-- ### `tl`
+## batchsend
 
-  - feature：token list
+- feature：send transactions from one account to batch  accounts
 
-  - parameters：this command does not need to have flag
+- parameters：
 
-  - example：
+  - --from     send account private key
+  - --to      receive accounts
+  - --amount   send amount
+  - --token    token hash for send action (default is hash for QLC)
+- example：
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go tl
-    1、TokenId:9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914  TokenName:QLC  TokenSymbol:qlc  TotalSupply:60000000000000000  Decimals:8  Owner:qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic
-    2、TokenId:02acb4a0e87c1fdd09b794a317ccaa6eddcb143c5fa0139f6fe145e9d94fcb17  TokenName:QN1  TokenSymbol:qn1  TotalSupply:70000000000000000  Decimals:8  Owner:qlc_1uudbhpenjr1ii3k4ah9kax8f5f1qh3tt9qirjkj9mghew61qkfibw4haxtc
-    3、TokenId:3b32f29885c04d9931319a8a564692880f68d1310a4ed527dd65bfd87896e8e4  TokenName:QN2  TokenSymbol:qn2  TotalSupply:50000000000000000  Decimals:8  Owner:qlc_3s1agkbw6osftnodbcu9otawgdhz6q74xzpgsu641qzjgs8qdqfujim3z7ii
-    4、TokenId:6b50aa569c41d3a4efdfbc2138590fb39c556db4a39deb589c3f8b55530ce074  TokenName:QN3  TokenSymbol:qn3  TotalSupply:90000000000000000  Decimals:8  Owner:qlc_1dtjuwiibgq7n5zcockqdyfgap7egfbxzqw8ygbtjn5aqffwxccxensu53i8
-    5、TokenId:f8a2f79c397875d86cdf9342fc060449a95843cbcf46d2cfcac34f7489660604  TokenName:QN4  TokenSymbol:qn4  TotalSupply:80000000000000000  Decimals:8  Owner:qlc_3uq446hur8j7rgqu1bu1phyxb8gk3kkihqp3aqjghyg1hagsq8sizm4n7596
-    6、TokenId:b9cd84de89deb22305779c39d9a94461ce7b31bf91bf9d4f631d09c1881d18b2  TokenName:QN5  TokenSymbol:qn5  TotalSupply:90000000000000000  Decimals:8  Owner:qlc_1yuh366sczsfdekt183pp7b9d8gztj4mg3bshsyam7mxxrmy4nn89638o3me
-    ```
+```shell
+$ go run main.go batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to [qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11] --amount 100000  --token 9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914
+```
 
-- ### `version`
 
-  - feature：show version info
 
-  - parameters：this command does not need to have flag
+## batchseed
 
-  - example：
+- feature：send batch transactions by batch seeds
+- parameters：
+  - --count   maxinum transaction count (default 100)  
+  - --begin     begin index for seeds  (default 1)
+  - --end      end index for seeds (default 10)
+  - --path    path for seed file  (default is default dir for QLC)
+- example：
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go version
-    current version is : 1
-    ```
+```
+$ go run main.go batchseed --count 100 --begin 1 --end 100 --path /Users/qlc/GQlcchain/seeds.txt
+```
 
-- ### `wcp`
 
-  - feature：change wallet password
 
-  - parameters：
+## balance
 
-    - -a：account which need change password
-    - -p：old password
-    - -n：new password
+- feature：returns balance for account
+- parameters：
+  - --address    address for accounts
+- example：
 
-  - example：
+```
+$ go run main.go balance --address ["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw"
+,"qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic"]
+```
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go wcp -a qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic -p 123 -n 12345
-    change password success for account: qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic
-    ```
 
-- ### `wc`
 
-  - feature：create a wallet（random）
+## send
 
-  - parameters：
+- feature：send transaction
 
-    - -p：set random wallet password
+- parameters：
 
-  - example：
+  - --from     send account
+  - --to     receive account
+  - --token     token hash for send action (default is hash for QLC)
+  - --amount     send amount 
+  - --pwd    password for account
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go wc -p 12345
-    create wallet: address=>qlc_13ysagt8qtbeidcoad4m7qisnkat115dyayt8gufgyhfi91zspcwnsrqyuoi, password=>12345 success
-    ```
+- example：
 
-- ### `wi`
+```shell
+$ go run main.go send --from qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic --to qlc_1uxmmpagxqoeupatnj9a9qohtx83ezsrcnzs9znycih5uneeopdqj9s9ct6s --amount 10000 --pwd 123456
+```
 
-  - feature：import a wallet
 
-  - parameters：
 
-    - -s：seed for  wallet which want import
-    - -p：set a password for import wallet
+## performance
 
-  - example：
+- feature：get performance time
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go wi -s DB68096C0E2D2954F59DA5DAAE112B7B6F72BE35FC96327FE0D81FD0CE5794A9 -p 12345
-    import seed[DB68096C0E2D2954F59DA5DAAE112B7B6F72BE35FC96327FE0D81FD0CE5794A9] password[12345] => qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1e
-    s5aobwed5x4pjojic success
-    ```
+- parameters：nil
 
-- ### `wl`
+- example：
 
-  - feature：wallet list
+```shell
+$ go run main.go performance
+```
 
-  - parameters：this command does not need to have flag
 
-  - example：
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go wl
-    qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic
-    qlc_3npj46zq4g4w4odndbei4m6sxdsqucuqgujzywgb8epjmd87kbjtq56e47hq
-    ```
 
-- ### `wr`
+## tokens
+- feature：returns the tokens list for QLCChain
+- parameters：null
+- example：
 
-  - feature：remove a wallet
 
-  - parameters：
+```
+$ go run cmd/main.go tokens
 
-    - -a：which account do you want remove
-    - -p：the password of removed account
+TokenId:9bf0dd78eb52f56cf698990d7d3e4f0827de858f6bdabc7713c869482abfd914  TokenName:QLC  TokenSymbol:QLC  TotalSupply:60000000000000000  Decimals:8  Owner:qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic
+TokenId:02acb4a0e87c1fdd09b794a317ccaa6eddcb143c5fa0139f6fe145e9d94fcb17  TokenName:QN1  TokenSymbol:QN1  TotalSupply:70000000000000000  Decimals:8  Owner:qlc_1uudbhpenjr1ii3k4ah9kax8f5f1qh3tt9qirjkj9mghew61qkfibw4haxtc
+TokenId:3b32f29885c04d9931319a8a564692880f68d1310a4ed527dd65bfd87896e8e4  TokenName:QN2  TokenSymbol:QN2  TotalSupply:50000000000000000  Decimals:8  Owner:qlc_3s1agkbw6osftnodbcu9otawgdhz6q74xzpgsu641qzjgs8qdqfujim3z7ii
+TokenId:6b50aa569c41d3a4efdfbc2138590fb39c556db4a39deb589c3f8b55530ce074 
+```
 
-  - example：
+## version
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go wr -a qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic -p 12345
-    remove wallet: qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic success
-    ```
+- feature：returns the version info
+- parameters：null
+- example：
 
-- ### `help`
 
-  - feature：print help info
+```
+$ go run cmd/main.go version
 
-  - parameters：no need
+current version is : 1
+```
 
-  - example：
 
-    ```
-    65967@DESKTOP-V0CNDGO MINGW64 /e/goproject/go-qlc/cmd (feature/cli)
-    $ go run main.go help
-    QLC Chain is the next generation public blockchain designed for the NaaS.
-    
-    Usage:
-      QLCChain [flags]
-      QLCChain [command]
-    
-    Available Commands:
-      bc          block count
-      help        Help about any command
-      send        send transaction
-      tl          token list
-      version     show version info
-      wc          create a wallet for QLCChain node
-      wcp         change wallet password
-      wi          import a wallet
-      wl          wallet address list
-      wr          remove wallet
-    
-    Flags:
-      -a, --account string    wallet address,if is nil,just run a node
-      -c, --config string     config file
-      -h, --help              help for QLCChain
-      -p, --password string   password for wallet
-    
-    Use "QLCChain [command] --help" for more information about a command.
-    ```
+
+## account
+
+- feature：generate account
+- parameters：
+  - seed    account seed
+  - count   account count
+- example：
+
+
+```
+$ go run cmd/main.go account --seed 1234567890123456789012345678901234567890123456789012345678901234  --count 10
+```
+
+
+
+## wallet create
+
+- feature：create a wallet 
+- parameters：
+  - --config   path for config (default is null)
+- example：
+
+
+```
+$ go run cmd/main.go wallet create
+```
+
+
+
+## wallet changepwd
+
+- feature：change wallet password
+- parameters:
+  - --pwd     password for wallet
+  - --newpwd   new password for seed
+  - --config   path for config (default is null)
+- example：
+
+
+```
+$ go run cmd/main.go wallet changepwd --pwd 123456 --newpwd 654321
+```
+
+
+
+## wallet import
+
+- feature：import a wallet
+- parameters:
+  - --seed     seed for a wallet
+  - --pwd    password for seed
+  - --config   path for config (default is null)
+- example：
+
+
+```
+$ go run cmd/main.go wallet import --seed 1234567890123456789012345678901234567890123456789012345678901234  --pwd 123456
+```
+
+
+
+## wallet list
+
+- feature：address list in the wallet
+
+- parameters:
+
+  - --config   path for config (default is null)
+- example：
+
+
+```
+$ go run cmd/main.go wallet list
+```
+
+## wallet remove
+
+- feature：remove wallet
+- parameters:
+  - --config   path for config (default is null)
+- example：
+
+
+```
+$ go run cmd/main.go wallet remove
+```
+
+
+
+
