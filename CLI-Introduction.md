@@ -1,6 +1,6 @@
 # Server
 
-## wallet import
+## walletimport
 
 - feature：import a wallet
 - parameters:
@@ -10,7 +10,9 @@
 - example：
 
 ```
-$ gqlc wallet import --seed 1234567890123456789012345678901234567890123456789012345678901234  --pwd 123456
+$ gqlc walletimport --seed 1234567890123456789012345678901234567890123456789012345678901234  --password 123456
+
+import seed[1234567890123456789012345678901234567890123456789012345678901234] password[123456] => qlc_3iwi45me3cgo9aza9wx5f7rder37hw11xtc1ek8psqxw5oxb8cujjad6qp9y success
 ```
 
 ## start
@@ -24,7 +26,7 @@ $ gqlc wallet import --seed 1234567890123456789012345678901234567890123456789012
 - example：
 
 ```shell
-$ gqlc  --config /Users/qlc/GQlcchain/qlc.json --account qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11 --password 123456
+$ gqlc --account qlc_3iwi45me3cgo9aza9wx5f7rder37hw11xtc1ek8psqxw5oxb8cujjad6qp9y --password 123456
 ```
 
 
@@ -55,38 +57,25 @@ total block count is : 15
 - example：
 
 ```shell
-$ gqlcc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to [qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11] --amount 100000  --token QLC
+$ gqlcc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11 --amount 100000  --token QLC
 ```
-
-
-
-## batchseeds
-
-- feature：send batch transactions by batch seeds
-- parameters：
-  - --count   maxinum transaction count (default 100)  
-  - --begin     begin index for seeds  (default 1)
-  - --end      end index for seeds (default 10)
-  - --path    path for seed file  (default is default dir for QLC)
-- example：
-
-```
-$ gqlcc batchseeds --count 100 --begin 1 --end 100 --path /Users/qlc/GQlcchain/seeds.txt
-```
-
-
 
 ## balance
 
-- feature：returns balance for account
+- feature：returns balance for accounts
 - parameters：
   - --address    address for accounts
 - example：
 
 ```shell
-$ gqlcc balance --address [qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw,qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic]
-```
+$ gqlcc balance --address qlc_3p1mnf5w3opm6sf4f9m7faeamks6cdeemx7p63tp4c9z456emzhhb1n9srco,qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw
 
+qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw
+        QLC, balance:1000000000, pending:80092600000000
+        QN1, balance:60199, pending:0
+qlc_3p1mnf5w3opm6sf4f9m7faeamks6cdeemx7p63tp4c9z456emzhhb1n9srco
+        QLC, balance:90000000, pending:0
+```
 
 
 ## send
@@ -105,7 +94,7 @@ $ gqlcc balance --address [qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p
 
 
 ```shell
-$ gqlcc send --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to qlc_1uxmmpagxqoeupatnj9a9qohtx83ezsrcnzs9znycih5uneeopdqj9s9ct6s --amount 10000 --pwd 123456
+$ gqlcc send --from 07543e863bca1e5de656b220c39435b4f6ffe2728bdcb98a22cc959a195b497da88cfd7324c9c88dccd31e9a56ca36aecacd65953ac7b8d4b42e8b7023b30db0 --to qlc_3ajyep41dot83n8ctkis6w6797gn79tsh8iq3bqnrbpj44mqhj95n75cio4h --token QLC --amount 10
 ```
 
 
@@ -145,7 +134,9 @@ TokenId:3b32f29885c04d9931319a8a564692880f68d1310a4ed527dd65bfd87896e8e4  TokenN
 ```
 $ gqlcc version
 
-current version is : 1
+build time: 2019-02-14 17:29:45 
+version:    0.0.5
+hash:       2fd25d2
 ```
 
 
@@ -164,16 +155,18 @@ $ gqlcc account --seed 123456789012345678901234567890123456789012345678901234567
 ```
 
 
-## wallet create
+## walletcreate
 
 - feature：create a wallet 
 - parameters：
-  - --config   path for config (default is null)
+  - --password   password for wallet
 - example：
 
 
 ```
-$ gqlcc wallet create
+$ gqlcc walletcreate --password 123456
+
+create wallet: address=>qlc_1xbcufm38if7uoukd8nwfrjw3hbhesp67yfuehq8c3utxdboi8jw3a7q994t, password=>123456 success
 ```
 
 
@@ -182,40 +175,44 @@ $ gqlcc wallet create
 
 - feature：change wallet password
 - parameters:
-  - --pwd     password for wallet
-  - --newpwd   new password for seed
-  - --config   path for config (default is null)
+  - --account     address for account
+  - --newpwd      password for account
+  - --newPassword  new password for account
 - example：
 
 
+```shell
+$ gqlcc  changepassword --account qlc_3dmpk64gnxq5nnmnwwbns6mismtjs86epunh6ihremz5mjrik5we3wyrjhtj --password 123456 --newPassword 654321 
+
+change password success for account: qlc_3dmpk64gnxq5nnmnwwbns6mismtjs86epunh6ihremz5mjrik5we3wyrjhtj
 ```
-$ gqlcc wallet changepwd --pwd 123456 --newpwd 654321
-```
 
 
 
-## wallet list
+## walletlist
 
 - feature：address list in the wallet
-
-- parameters:
-
-  - --config   path for config (default is null)
 - example：
 
 
 ```
-$ gqlcc wallet list
+$ gqlcc walletlist
+
+qlc_1zkzrj6ww8qcgo1qzh5p66sakfu8msst9obcckp9t73u4p89q7x37455edej
+qlc_3qfusxhkabk7wzfnctungkji8xbkk1wnifuwuuqkr8qqzdjtzuqbafshfbey
+qlc_1xbcufm38if7uoukd8nwfrjw3hbhesp67yfuehq8c3utxdboi8jw3a7q994t
 ```
 
-## wallet remove
+## walletremove
 
 - feature：remove wallet
 - parameters:
-  - --config   path for config (default is null)
+  - --account  wallet address
 - example：
 
 
 ```
-$ gqlcc wallet remove
+$ gqlcc walletremove --account qlc_13oyjfn6g7z18hsfhwc95ojf75htuc4hmar5qhaqkpd39b7zkn4hkuhst3wu
+
+remove wallet: qlc_13oyjfn6g7z18hsfhwc95ojf75htuc4hmar5qhaqkpd39b7zkn4hkuhst3wu success
 ```
