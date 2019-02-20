@@ -5,24 +5,22 @@
 - feature：import a wallet
 - parameters:
   - --seed     seed for a wallet
-  - --pwd    password for seed
-  - --config   path for config (default is null)
+  - --password    password for seed (default is empty string)
+  - --config   optional,path for config
 - example：
 
 ```
 $ gqlc walletimport --seed 1234567890123456789012345678901234567890123456789012345678901234  --password 123456
-
-import seed[1234567890123456789012345678901234567890123456789012345678901234] password[123456] => qlc_3iwi45me3cgo9aza9wx5f7rder37hw11xtc1ek8psqxw5oxb8cujjad6qp9y success
 ```
 
-## start
+## run
 
 - feature：start server
 - parameters：
-  - --config     path for config file  (default is null)
-  - --account   wallet address,if is nil,just run a node
-  - -- password   password for wallet
-  - -- profile  enable profile
+  - --config     optional,path for config file 
+  - --account  optional, wallet address,if is nil,just run a node
+  - -- password   optional,password for wallet
+  - -- profile  optional,enable profile
 - example：
 
 ```shell
@@ -53,12 +51,14 @@ total block count is : 15
   - --from     send account private key
   - --to      receive accounts
   - --amount   send amount
-  - --token    token name for send action (default is  QLC)
+  - --token    optional,token name for send action (default is  QLC)
 - example：
 
 ```shell
-$ gqlcc batchsend --from 91487739c1c9735c5ce7e053f54ca7dedd0471d04840b9a8f2b6167242f5286d881777977dd2c5a5781ec9d88902b1fb1b221ef5b098e339d538341ae717a136 --to qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11 --amount 100000  --token QLC
+$ gqlcc batchsend --from 07543e863bca1e5de656b220c39435b4f6ffe2728bdcb98a22cc959a195b497da88cfd7324c9c88dccd31e9a56ca36aecacd65953ac7b8d4b42e8b7023b30db0 --to qlc_3pu4ggyg36nienoa9s9x95a615m1natqcqe7bcrn3t3ckq1srnnkh8q5xst5,qlc_3c6ezoskbkgajq8f89ntcu75fdpcsokscgp9q5cdadndg1ju85fief7rrt11 --amount 100 --token QLC
 ```
+
+
 
 ## balance
 
@@ -78,6 +78,7 @@ qlc_3p1mnf5w3opm6sf4f9m7faeamks6cdeemx7p63tp4c9z456emzhhb1n9srco
 ```
 
 
+
 ## send
 
 - feature：send transaction
@@ -86,7 +87,7 @@ qlc_3p1mnf5w3opm6sf4f9m7faeamks6cdeemx7p63tp4c9z456emzhhb1n9srco
 
   - --from     send account private key
   - --to     receive account
-  - --token     token name for send action (default is  QLC)
+  - --token      optional,token name for send action (default is  QLC)
   - --amount     send amount 
 
 
@@ -145,8 +146,8 @@ hash:       2fd25d2
 
 - feature：generate account
 - parameters：
-  - seed    account seed
-  - count   account count
+  - seed    optional,account seed
+  - count    optional,account count
 - example：
 
 
@@ -176,8 +177,8 @@ create wallet: address=>qlc_1xbcufm38if7uoukd8nwfrjw3hbhesp67yfuehq8c3utxdboi8jw
 - feature：change wallet password
 - parameters:
   - --account     address for account
-  - --newpwd      password for account
-  - --newPassword  new password for account
+  - --password      password for account
+  - --newpassword  new password for account
 - example：
 
 
