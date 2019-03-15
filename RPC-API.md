@@ -1,5 +1,6 @@
 # Introduce
 
+[TOC]
 
 
 
@@ -1454,6 +1455,94 @@ Response:
 }
 ```
 
+
+
+## TokenInfoById
+
+Returns token info by token id
+
+- Parameters: 
+  - `string`   token id
+- Returns:
+  - `tokeninfo`  token detail info
+- Example:
+
+Request:
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"method": "ledger_tokenInfoById",
+	"params": [
+		"830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5"
+	]
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tokenId": "830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5",
+    "tokenName": "QN",
+    "tokenSymbol": "QN",
+    "totalSupply": 1000000000,
+    "decimals": 8,
+    "owner": "qlc_1t1uynkmrs597z4ns6ymppwt65baksgdjy1dnw483ubzm97oayyo38ertg44",
+    "pledgeAmount": 1000000000000,
+    "withdrawTime": 1552522682
+  }
+}
+```
+
+## TokenInfoByName
+
+Returns token info by token name
+
+- Parameters: 
+  - `string`   token name
+- Returns:
+  - `tokeninfo`  token detail info
+- Example:
+
+Request:
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"method": "mintage_tokenInfoByName",
+	"params": [
+		"QN"
+	]
+}
+```
+
+Response:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tokenId": "830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5",
+    "tokenName": "QN",
+    "tokenSymbol": "QN",
+    "totalSupply": 1000000000,
+    "decimals": 8,
+    "owner": "qlc_1t1uynkmrs597z4ns6ymppwt65baksgdjy1dnw483ubzm97oayyo38ertg44",
+    "pledgeAmount": 1000000000000,
+    "withdrawTime": 1552522682
+  }
+}
+```
+
+
+
 # Mintage
 
 ## GetMintageData
@@ -1621,110 +1710,6 @@ Response:
 		"amount": "100000000000000000",
 		"hash": "029c2efaf67d92a29def730e008219b0e59ca6b7974ee1805c342438b961e085"
 	}
-}
-```
-
-
-
-## GetTokenInfoList
-
-Return token info list of chain
-
-- Parameters: 
-  - `int`  number of tokens to return 
-  - `int`   offset, index of block where to start
-- Returns:
-  - total Count and token info list
-- Example:
-
-Request:
-
-```json
-{
-	"jsonrpc": "2.0",
-	"id": 1,
-	"method": "mintage_getTokenInfoList",
-	"params": [
-		3,0
-	]
-}
-```
-
-Response:
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "totalCount": 2,
-    "tokenInfos": [
-      {
-        "tokenId": "45dd217cd9ff89f7b64ceda4886cc68dde9dfa47a8a422d165e2ce6f9a834fad",
-        "tokenName": "QLC",
-        "tokenSymbol": "QLC",
-        "totalSupply": 60000000000000000,
-        "decimals": 8,
-        "owner": "qlc_1t1uynkmrs597z4ns6ymppwt65baksgdjy1dnw483ubzm97oayyo38ertg44",
-        "pledgeAmount": 0,
-        "withdrawTime": 0
-      },
-      {
-        "tokenId": "830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5",
-        "tokenName": "QN",
-        "tokenSymbol": "QN",
-        "totalSupply": 1000000000,
-        "decimals": 8,
-        "owner": "qlc_1t1uynkmrs597z4ns6ymppwt65baksgdjy1dnw483ubzm97oayyo38ertg44",
-        "pledgeAmount": 1000000000000,
-        "withdrawTime": 1552522682
-      }
-    ]
-  }
-}
-```
-
-
-
-## GetTokenInfoById
-
-Returns token info by token id
-
-- Parameters: 
-  - `string`   token id
-- Returns:
-  - `tokeninfo`  token detail info
-- Example:
-
-Request:
-
-```json
-{
-	"jsonrpc": "2.0",
-	"id": 1,
-	"method": "mintage_getTokenInfoById",
-	"params": [
-		"830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5"
-	]
-}
-```
-
-Response:
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "tokenId": "830420c061ec2cddeb2ab553c0e7b792bc6b7549f849ce4345cf026410c9efa5",
-    "tokenName": "QN",
-    "tokenSymbol": "QN",
-    "totalSupply": 1000000000,
-    "decimals": 8,
-    "owner": "qlc_1t1uynkmrs597z4ns6ymppwt65baksgdjy1dnw483ubzm97oayyo38ertg44",
-    "pledgeAmount": 1000000000000,
-    "withdrawTime": 1552522682
-  }
 }
 ```
 
