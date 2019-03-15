@@ -1,7 +1,5 @@
 # Introduce
 
-[TOC]
-
 
 
 ##  Update Instruction
