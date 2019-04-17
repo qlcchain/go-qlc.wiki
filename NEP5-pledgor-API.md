@@ -223,3 +223,35 @@ response
   }
 }
 ```
+
+## neoTransaction
+
+deliver a neo transaction to neo chain and execute
+
+- parameters
+  - string neo transaction script 
+- returns
+  - string neo transaction  id
+- example
+
+request
+```
+    {
+      "jsonrpc": "2.0",
+      "id":3,
+      "method":"nep5_neoTransaction",
+    	"params": 
+    "zGjd6d+keopCLRZeLOb5qDT60og0olly4+AunBGDtP5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANUpog0olly4+AunBGDtP5nLVHvVAAAAAAAAAAog0olly4+AunBGDtP5nLVHvVAAAAABBBb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAog0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    	]
+    }
+```
+response
+```
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": "66c520b74a7b2410a5f919673c3a95b6ad04303819f81e6db1a1bf6fe6cc8606"
+    }
+```
+
+
