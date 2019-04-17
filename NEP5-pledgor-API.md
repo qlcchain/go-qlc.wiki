@@ -189,7 +189,7 @@ request
 {
   "jsonrpc": "2.0",
   "id":3,
-  "method":"nep5_mintagePledgor",
+  "method":"nep5_mintageWithdraw",
    "params": [
 		"13dd2c0ba082ae768948102f38240e6dde9dfa47a8a42d1fe6cc8606d0430381"
 	]
