@@ -1,0 +1,225 @@
+# Sequence Chart
+
+![](images/WechatIMG234.png)
+![](images/WechatIMG235.png)
+![](images/WechatIMG236.png)
+![](images/WechatIMG237.png)
+# RPC API
+## benefit pledge
+
+pledger for benefit , such as `vote`
+
+- parameters
+  - `string`, pledgor
+  - `string`, pledge amount
+  - `string`, pledge type,  example:  `vote`
+  - `string`, neo pledge transaction ID 
+- returns
+  - reward block without sign and work
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id":3,
+  "method":"nep5_benefitPledge",
+  "params":  [["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw"
+,"1000000","vote","141693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b7053230"]]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "type": "ContractReward",
+    "token": "45dd217cd9ff89f7b64ceda4886cc68dde9dfa47a8a422d165e2ce6f9a834fad",
+    "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+    "balance": "10000",
+    "previous": "0a5f919673c3a95b66c520b74a7b2416abf6fe6cc8606d04303819f81e6db1a1",
+    "link": "941693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b705323d",
+    "message": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data": "Rd0hfNn/ife2TO2kiGzGjd6d+keopCLRZeLOb5qDT60AABBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANUprp6GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANRTEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBAAAAAAAAAAAAAAAAAAAAAAADUUxDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": 1553990410,
+    "vote": "1000000",
+    "network": "0",
+    "storage": "0",
+    "oracle": "0",
+    "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+    "representative": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+    "work": "000000000000000",
+    "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
+
+
+
+## benefit withdraw
+- parameters
+  -  `string`, pledgor
+  -  `string`, amount
+  -  `string `, pledge type,  example:  `vote`
+- returns
+  - send block without sign and work
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id":3,
+  "method":"nep5_benefitWithdraw",
+  "params":  [["qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw"
+,"1000000","vote"]]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "type": "ContractSend",
+    "token": "45dd217cd9ff89f7b64ceda4886cc68dde9dfa47a8a422d165e2ce6f9a834fad",
+    "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+    "balance": "10000",
+    "previous": "0a5f919673c3a95b66c520b74a7b2416abf6fe6cc8606d04303819f81e6db1a1",
+    "link": "941693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b705323d",
+    "message": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data": "Rd0hfNn/ife2TO2kiGzGjd6d+keopCLRZeLOb5qDT60AABBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANUprp6GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANRTEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBAAAAAAAAAAAAAAAAAAAAAAADUUxDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": 1553990410,
+    "vote": "1000000",
+    "network": "0",
+    "storage": "0",
+    "oracle": "0",
+    "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+    "representative": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+    "work": "000000000000000",
+    "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
+
+
+
+## mintage pledge
+
+pledge for mintage
+
+- parameters
+  - `string`, pledgor
+  - `string`, token name
+  - `string`, token symbol
+  - `string`, token supply
+  - `string`, decimals
+  - `string`, neo pledge transaction ID 
+- returns
+  - reward block without sign and work
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id":3,
+  "method":"nep5_mintagePledgor",
+	"params": [
+		{
+			"pledgor": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+			"tokenName": "QLT",
+			"tokenSymbol": "QLT",
+			"totalSupply": "1000000000",
+			"decimals": 8,
+		},
+		"141693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b7053230"
+	]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "type": "ContractReward",
+    "token": "13dd2c0ba082ae768948102f38240e6dde9dfa47a8a42d1fe6cc8606d0430381",
+    "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+    "balance": "1000000000000000000",
+    "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+    "link": "941693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b705323d",
+    "message": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data": "Rd0hfNn/ife2TO2kiGzGjd6d+keopCLRZeLOb5qDT60AABBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANUprp6GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANRTEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBAAAAAAAAAAAAAAAAAAAAAAADUUxDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": 1553990410,
+    "vote": "0",
+    "network": "0",
+    "storage": "0",
+    "oracle": "0",
+    "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+    "representative": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+    "work": "000000000000000",
+    "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
+
+
+
+## mintage withdraw
+- parameters
+  - `string`,  token id
+- returns
+  - send block without sign and work
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id":3,
+  "method":"nep5_mintagePledgor",
+   "params": [
+		"13dd2c0ba082ae768948102f38240e6dde9dfa47a8a42d1fe6cc8606d0430381"
+	]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "type": "ContractSend",
+    "token": "13dd2c0ba082ae768948102f38240e6dde9dfa47a8a42d1fe6cc8606d0430381",
+    "address": "qlc_3nihnp4a5zf5iq9pz54twp1dmksxnouc4i5k4y6f8gbnkc41p1b5ewm3inpw",
+    "balance": "1000000000000000000",
+    "previous": "0a5f919673c3a95b66c520b74a7b2416abf6fe6cc8606d04303819f81e6db1a1",
+    "link": "941693c7292c0ba082ae768948102f38240e1e7dd0e80065267d2ab5b705323d",
+    "message": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data": "Rd0hfNn/ife2TO2kiGzGjd6d+keopCLRZeLOb5qDT60AABBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANUprp6GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgb9SU8ZGcvxUyT07W5og0olly4+AunBGDtP5nLVHvVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANRTEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBAAAAAAAAAAAAAAAAAAAAAAADUUxDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": 1553990410,
+    "vote": "1000000",
+    "network": "0",
+    "storage": "0",
+    "oracle": "0",
+    "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+    "representative": "qlc_3oftfjxu9x9pcjh1je3xfpikd441w1wo313qjc6ie1es5aobwed5x4pjojic",
+    "work": "000000000000000",
+    "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+}
+```
