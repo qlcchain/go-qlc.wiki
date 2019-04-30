@@ -224,6 +224,44 @@ response
 }
 ```
 
+## getLockInfo
+- parameters
+  -  `string`, txid
+- returns
+  - lockinfo
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_getLockInfo",
+	"params": [
+		"25d7cc4334afb4c4451f5a1683c7ae4405a8e6a48c2a107b82cf06d530db5044"
+	]
+}
+```
+response
+
+```
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "neoAddress": "ARLvNLbDBwrzSP9aJrwvCyPxHRgvhRWvDN",
+    "qlcAddress": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+    "lockTimestamp": 1556590780,
+    "unLockTimestamp": 1556591440,
+    "amount": "100000000",
+    "state": true
+  }
+}
+```
+
+
+
 ## neoTransaction
 
 deliver a neo transaction to neo chain and execute
