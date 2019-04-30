@@ -224,7 +224,65 @@ response
 }
 ```
 
+l
+
+## ledger process
+
+get lock info by transaction id
+
+- parameters
+  - `block`, block with signature and work
+- returns
+  - `string` , if block is `ContractSend`, return neo unlock transaction id  , if block is `ContractReward` , return block hash
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 18,
+	"method": "ledger_process",
+	"params": [
+		{
+			"type": "ContractReward",
+			"token": "a7e8fa30c063e96a489a47bc43909505bd86735da4a109dca28be936118a8582",
+			"address": "qlc_17thgze57uyf3c8cjqun9uqpz6uoadp5y4tt56q6rbeznd7dif18oqz416y9",
+			"balance": "10000000000000",
+			"vote": "10000000000000000",
+			"network": "0",
+			"storage": "0",
+			"oracle": "0",
+			"previous": "ac7ca412d5e5458ed1d7437287a2f066bc12a6e6fb82584716fa5831d4dfaa21",
+			"link": "0000000000000000000000000000000000000000000000000000000000000000",
+			"message": "0000000000000000000000000000000000000000000000000000000000000000",
+			"povHeight": 0,
+			"timestamp": 1556464149,
+			"extra": "0000000000000000000000000000000000000000000000000000000000000000",
+			"representative": "qlc_3t18f6ruhp4n3jkqo7fnhzmcdunpwk9niqu5z9sg1otkhthnm6n1hdz5i4ho",
+			"work": "00000000004db2c1",
+			"signature": "efa9f4bc2a8310eb28d692a5cd03cd27b82f75576ea4a278c0539b33464264ca2475818581fde56b406252ce954e52ef9c0645a02bbefa3042ac118c6d3b6a09"
+		}
+	]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": "e871b861f88df5628bcfd39f731391293a0f53ad8478eb265a7f4792a1f7587f"
+}
+```
+
+
+
 ## getLockInfo
+
+get lock info by transaction id
+
 - parameters
   -  `string`, txid
 - returns
@@ -245,7 +303,7 @@ request
 ```
 response
 
-```
+```json
 {
   "jsonrpc": "2.0",
   "id": 3,
@@ -291,5 +349,3 @@ response
       "result": "66c520b74a7b2410a5f919673c3a95b6ad04303819f81e6db1a1bf6fe6cc8606"
     }
 ```
-
-
