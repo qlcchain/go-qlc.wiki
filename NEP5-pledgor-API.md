@@ -4,6 +4,7 @@
 ![](images/WechatIMG235.png)
 ![](images/WechatIMG236.png)
 ![](images/WechatIMG237.png)
+
 # Introduce
 
 ## PledgeInfo Struct
@@ -75,7 +76,7 @@ request
 	"method": "nep5_benefitPledge",
 	"params": [
 		{
-			"pledgor": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+			"beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
 			"amount": "240000000",
 			"pType": "vote"
 		},
@@ -125,6 +126,7 @@ response
     - `beneficial`, pledge's beneficial address of qlc chain
     - `amount`, pledge amount
     - `pType`, pledge type,  example:  `vote`
+  - `string` lock transaction id
 - returns
   - `block`, send block without sign and work
 - example
@@ -138,10 +140,11 @@ request
   "method": "nep5_benefitWithdraw",
   "params": [
     {
-      "pledgor": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
       "amount": "240000000",
       "pType": "vote"
-    }
+    },
+    "0a3b1fdaa5d4edd885cfb40ac0e83d29996a7be843e410d6038fbba4bb862ca1"
   ]
 }
 ```
