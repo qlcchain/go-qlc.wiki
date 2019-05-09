@@ -4,7 +4,6 @@
 ![](images/WechatIMG235.png)
 ![](images/WechatIMG236.png)
 ![](images/WechatIMG237.png)
-
 # Introduce
 
 ## PledgeInfo Struct
@@ -20,7 +19,17 @@
 | lastModifyTime  |  int64   | timestamp, last modify time |
 |      state      |  string  | pledge state                |
 
-pledge state  include `PledgeStart`,`PledgeProcess`,`PledgeDone`,`WithdrawStart`,`WithdrawProcess`,`WithdrawDone`
+pledge state  include 
+
+- `PledgeStart`, pledge started,   but pledge on NEO chain and on QLC chain all have not finished
+- `PledgeProcess`,  pledge on NEO chain has finished, but  pledge on QLC chain has not finished
+- `PledgeDone`, pledge on NEO chain and on QLC chain all have finished 
+
+- `WithdrawStart` , withdraw started,   but withdraw on QLC chain and on NEO chain all have not finished
+- `WithdrawProcess` ,   withdraw on QLC chain has finished, but  withdraw on NEO chain has not finished
+- `WithdrawDone` , withdraw on QLC chain and on NEO chain all have finished 
+
+
 
 ## benefit pledge
 
