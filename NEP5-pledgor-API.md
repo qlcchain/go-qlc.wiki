@@ -1,0 +1,547 @@
+# Sequence Chart
+
+![](images/WechatIMG234.png)
+![](images/WechatIMG235.png)
+![](images/WechatIMG236.png)
+![](images/WechatIMG237.png)
+
+# Introduce
+
+## PledgeInfo Struct
+
+|    **field**    | **type** | **describe**                |
+| :-------------: | :------: | --------------------------- |
+|   beneficial    |  string  | beneficial address          |
+|     pledge      |  string  | pledge address              |
+|     amount      |  string  | pledge amount               |
+| multiSigAddress |  string  | multiple signature          |
+|    nep5TxId     |  string  | lock transaction id         |
+|  withdrawTime   |  int64   | timestamp, withdraw time    |
+| lastModifyTime  |  int64   | timestamp, last modify time |
+|      state      |  string  | pledge state                |
+
+pledge state  include `PledgeStart`,`PledgeProcess`,`PledgeDone`,`WithdrawStart`,`WithdrawProcess`,`WithdrawDone`
+
+## benefit pledge
+
+1. call `nep5_benefitpledge` , parameters include pledge info and lock transaction info , return is reward block without signature and work
+2. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
+
+## benefit withdraw
+
+1. call `nep5_benefitWithdraw`, parameter is pledge info , return is send block without signature and work
+2. call `ledger_process`, parameters include send block with signature and work,  lock transaction id , and unlock transaction info created locally
+
+
+
+# RPC API
+
+## nep5_benefitpledge
+
+pledger for benefit , such as `vote`
+
+- parameters
+  
+  - `benefitParams`
+    - `beneficial`, pledge's beneficial address on qlc chain
+    - `amount`, pledge amount
+    - `pType`, pledge type,  example:  `vote`
+  - `LockTxParams`
+    - `multiSigAddress`,  multiple signature address
+    - `publicKey`,  wallet's nep5 account public key, by hex encode
+    - `lockTxId`,  lock transaction ID 
+  
+- returns
+  
+  - `block` reward block without sign and work
+  
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_benefitPledge",
+	"params": [
+		{
+			"pledgor": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+			"amount": "240000000",
+			"pType": "vote"
+		},
+		{
+			"multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+			"publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
+			"lockTxId": "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
+		}
+	]
+}
+```
+
+response
+
+```go
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+        "type": "ContractReward",
+        "token": "a7e8fa30c063e96a489a47bc43909505bd86735da4a109dca28be936118a8582",
+        "address": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+        "balance": "0",
+        "vote": "240000000",
+        "network": "0",
+        "storage": "0",
+        "oracle": "0",
+        "previous": "6c0d0d2054639c35efd98fb169308fc8775614550c225414a9f9909d2bb7e5e6",
+        "link": "4b7f57f9406a80df07f7d909c2dd9e8282567a5ae6b10db5c6c16b28a5e5940f",
+        "message": "0000000000000000000000000000000000000000000000000000000000000000",
+        "data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADk4cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABc0C73bAss3VM+46IWaPGZ4RH2yGFAQOYOcKc6tsjaA28qete/hsg/tL+59Jubj6WTyM9BKMniFyDEh1ZbUvxmQKno8wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBjZGQ2NjY3MGZlMDUzMDVhZGZhNjgwYWJkOGJkNDc4YTRlNzMxMjczNmQzOWJmMTc4NDBlNTQyNzdkZjFkYTA1",
+        "povHeight": 0,
+        "timestamp": 1557146786,
+        "extra": "e3369a88b0be811efe456818c3c186cb4516466be1da5610f678d29dc43131e9",
+        "representative": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+        "work": "0000000000000000",
+        "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+}
+```
+
+
+
+## nep5_benefitWithdraw
+- parameters
+  - `benefitParams`
+    - `beneficial`, pledge's beneficial address of qlc chain
+    - `amount`, pledge amount
+    - `pType`, pledge type,  example:  `vote`
+- returns
+  - `block`, send block without sign and work
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "nep5_benefitWithdraw",
+  "params": [
+    {
+      "pledgor": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "amount": "240000000",
+      "pType": "vote"
+    }
+  ]
+}
+```
+
+response
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+        "type": "ContractSend",
+        "token": "a7e8fa30c063e96a489a47bc43909505bd86735da4a109dca28be936118a8582",
+        "address": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+        "balance": "0",
+        "vote": "2270000000",
+        "network": "0",
+        "storage": "0",
+        "oracle": "0",
+        "previous": "6c0d0d2054639c35efd98fb169308fc8775614550c225414a9f9909d2bb7e5e6",
+        "link": "b7902600dfc79387b2601edc347b854d55d6b31142e324a4e54ff00a4c519c91",
+        "message": "0000000000000000000000000000000000000000000000000000000000000000",
+        "data": "TUPlfmwLLN1TPuOiFmjxmeER9shhQEDmDnCnOrbI2gNvKnrXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5OHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ==",
+        "povHeight": 0,
+        "timestamp": 1557187382,
+        "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+        "representative": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+        "work": "0000000000000000",
+        "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+}
+```
+
+
+
+## nep5_getLockInfo
+
+get lock info by transaction id
+
+- parameters
+  - `string`, txid
+- returns
+  - `lockinfo`
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_getLockInfo",
+	"params": [
+		"25d7cc4334afb4c4451f5a1683c7ae4405a8e6a48c2a107b82cf06d530db5044"
+	]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "neoAddress": "ARLvNLbDBwrzSP9aJrwvCyPxHRgvhRWvDN",
+    "qlcAddress": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+    "lockTimestamp": 1556590780,
+    "unLockTimestamp": 1556591440,
+    "amount": "100000000",
+    "state": true
+  }
+}
+```
+
+
+
+## ledger_process
+
+- parameters
+  - `block`, block with signature and work
+  - `string` , lock transaction id
+  - `UnlockTxParams`   `optional` , only processing benefit withdraw need
+    - `unsignedRawTx`, unsigned raw transaction data for unlock , by hex encode
+    - `signature`, wallet signature for unlock transaction ,by hex encode
+    - `publicKey`, wallet's nep5 account public key, by hex encode
+    - `unlockTxId`, unlock transaction id
+- returns
+  - `string` , if block is `ContractSend`, return neo unlock transaction id  , if block is `ContractReward` , return block hash
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "ledger_process",
+  "params": [
+    {
+      "type": "ContractSend",
+      "token": "a7e8fa30c063e96a489a47bc43909505bd86735da4a109dca28be936118a8582",
+      "address": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "balance": "0",
+      "vote": "2270000000",
+      "network": "0",
+      "storage": "0",
+      "oracle": "0",
+      "previous": "6c0d0d2054639c35efd98fb169308fc8775614550c225414a9f9909d2bb7e5e6",
+      "link": "b7902600dfc79387b2601edc347b854d55d6b31142e324a4e54ff00a4c519c91",
+      "message": "0000000000000000000000000000000000000000000000000000000000000000",
+      "data": "TUPlfmwLLN1TPuOiFmjxmeER9shhQEDmDnCnOrbI2gNvKnrXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5OHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ==",
+      "povHeight": 0,
+      "timestamp": 1557187260,
+      "extra": "0000000000000000000000000000000000000000000000000000000000000000",
+      "representative": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "work": "00000000003c9240",
+      "signature": "3392660507ac4ee8aab0b3d7306b46ea3437f5cc038952e8b0c496788bb110a7da310c8b4fd5a44c586067f6e80fb8e0af8d536c98a5d40e96aff7f421f4780c"
+    },
+    "0a3b1fdaa5d4edd885cfb40ac0e83d29996a7be843e410d6038fbba4bb862ca1",
+    {
+      "unsignedRawTx": "d1004504f50278b27520a12c86bba4bb8f03d610e443e87b6a99293de8c00ab4cf85d8edd4a5da1f3b0a51c106756e6c6f636b673d40515dc14c978eddd696497b5229a19897f63001200ea10f459f856cfb4e7df263655be48c61e0a8760000",
+      "signature": "5653a2be8ceb32674d735cd203eaafdda3206e907b050960fd917774c123895ed3dd2d43dd085abd80990f0ca1cc5e7d6122b17ac314e7090c5dbc2b1dff11c5",
+      "publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
+      "unlockTxId": "febf1e2f60b5810a34806dd35d5928e776846f880c2e06544dd2e27da37b1ae8"
+    }
+  ]
+}
+```
+
+response
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 18,
+  "result": "e871b861f88df5628bcfd39f731391293a0f53ad8478eb265a7f4792a1f7587f"
+}
+```
+
+
+
+## ledger_pledgeInfoCount
+
+- parameters
+  - `bool` ,  if set `true` , return pledges count that have not been withdrawed, if set `false` ,  return pledges count that have been withdrawed
+- returns
+  - `int` number of pledge count
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoCount",
+	"params": [
+		true
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": 1
+}
+```
+
+
+
+## ledger_pledgeInfoList
+
+- parameters
+  
+  - `bool` ,  if set `true` , return pledges info that have not been withdrawed, if set `false` ,  return pledges info that have been withdrawed
+  - `int`: number of pledge to return
+  - `int`: `optional`, offset, index of pledge where to start, default is 0
+- returns
+  
+  - `pledgeinfos`  pledge info list
+  
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoList",
+	"params": [
+		true,
+    2
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": [
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557209757,
+      "state": "PledgeDone"
+    },
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "e71d362cb15e2b3cfe061deb4e8796f08742908ce346d755282fa92d5c993643",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557209792,
+      "state": "PledgeDone"
+    }
+  ]
+}
+```
+
+
+
+## ledger_pledgeInfoByPledge
+
+- parameters
+  - `string` , pledge address
+  - `int`: number of pledge to return
+  - `int`: `optional`, offset, index of pledge where to start, default is 0
+- returns
+  - `pledgeinfos`  pledge info list
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoByPledge",
+	"params": [
+		"qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+		2
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": [
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557215783,
+      "state": "PledgeDone"
+    },
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557209757,
+      "state": "PledgeDone"
+    }
+  ]
+}
+```
+
+
+
+## ledger_pledgeInfoByBeneficial
+
+- parameters
+  - `string` , beneficial address
+  - `int`: number of pledge to return
+  - `int`: `optional`, offset, index of pledge where to start, default is 0
+- returns
+  - `pledgeinfos`  pledge info list
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoByBeneficial",
+	"params": [
+		"qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+		2
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": [
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557215783,
+      "state": "PledgeDone"
+    },
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557209757,
+      "state": "PledgeDone"
+    }
+  ]
+}
+```
+
+
+
+## ledger_pledgeInfoInProcess
+
+- parameters
+  - `string` , beneficial address
+  - `int`: number of pledge to return
+  - `int`: `optional`, offset, index of pledge where to start, default is 0
+- returns
+  - `pledgeinfos`  pledge info list
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoInProcess",
+	"params": [
+		"qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+		2
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": [
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557215783,
+      "state": "PledgeDone"
+    },
+    {
+      "beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+      "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+      "amount": "240000000",
+      "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+      "pType": "vote",
+      "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
+      "withdrawTime": 0,
+      "lastModifyTime": 1557209757,
+      "state": "PledgeDone"
+    }
+  ]
+}
+```
+
