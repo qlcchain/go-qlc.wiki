@@ -39,8 +39,19 @@ pledge state  include
 
 ## benefit withdraw
 
-1. call `nep5_benefitWithdraw`, parameter is pledge info , return is send block without signature and work
+1. call `nep5_benefitWithdraw`, parameter include pledge info, lock transaction id , return is send block without signature and work
 2. call `ledger_process`, parameters include send block with signature and work,  lock transaction id , and unlock transaction info created locally
+
+
+
+## mintage Pledge
+
+1. call `nep5_mintagePledge` , parameters include mintage params and lock transaction info , return is reward block without signature and work
+2. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
+
+## mintage withdraw
+
+1. call `nep5_mintageWithdraw`, parameter include token id , lock transaction id , , and unlock transaction info created locally  , return is block hash
 
 
 
@@ -180,6 +191,126 @@ response
 
 
 
+
+
+
+
+## nep5_mintagePledge
+
+pledger for mintage
+
+- parameters
+  - `MintagePledgeParams`
+    - `beneficial`, pledge's beneficial address on qlc chain
+    - `tokenName`, token name
+    - `tokenSymbol`  token symbol
+    - `totalSupply`  total amount for token
+    - `decimals` decimal point number of digits
+  - `LockTxParams`
+    - `multiSigAddress`,  multiple signature address
+    - `publicKey`,  wallet's nep5 account public key, by hex encode
+    - `lockTxId`,  lock transaction ID 
+- returns
+  - `block` reward block without sign and work
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_mintagePledge",
+	"params": [
+		{
+			"beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+			"tokenName": "QAC",
+			"tokenSymbol": "qa",
+      "totalSupply": "10000000",
+      "decimals": 8
+		},
+		{
+			"multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+			"publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
+			"lockTxId": "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
+		}
+	]
+}
+```
+
+response
+
+```go
+{
+        	"type": "ContractReward",
+        	"token": "b55664fbb75017f1293cd527d0d9f433da10b48b10a083ac74dae9f30ae657ea",
+        	"address": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+        	"balance": "10000000000000000",
+        	"vote": "0",
+        	"network": "0",
+        	"storage": "0",
+        	"oracle": "0",
+        	"previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        	"link": "eeda9126ff6187d2dbef10c3168068a09323970decc70acd0185519a0068d976",
+        	"message": "0000000000000000000000000000000000000000000000000000000000000000",
+        	"data": "tVZk+7dQF/EpPNUn0Nn0M9oQtIsQoIOsdNrp8wrmV+oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAX14QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGwLLN1TPuOiFmjxmeER9shhQEDmDnCnOrbI2gNvKnrXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuaygAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXOTnnL+GyD+0v7n0m5uPpZPIz0EoyeIXIMSHVltS/GZAqejzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1FFQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJxZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAMzBlYTc4YTM5NjcwZGRiNmI0ZTJhOGMxNWE1Y2ZlNmFiNzhkYjVkOTU2YzJlNjI4MjMwNGY4NGYwNTcyOThhMg==",
+        	"povHeight": 0,
+        	"timestamp": 1558504775,
+        	"extra": "b96acc7dccfd1c4c494f83601fb0659a562386febdcd2f765d6b1cb7f55d0b81",
+        	"representative": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+        	"work": "000000000048f5b9",
+        	"signature": "be7bbd987ea090aeeacb56f5e3c6bab28fbe7e5d04051b5e1cf9fd144064411c7f5e4bac40ccb516cd0ac40428de0e11b53149feecf313e71f32021f1d68af0c"
+        }
+```
+
+
+
+## nep5_mintageWithdraw
+
+- parameters
+  - `string` token id
+  - `string`  lock transaction id
+  - `UnlockTxParams`   
+    - `unsignedRawTx`, unsigned raw transaction data for unlock , by hex encode
+    - `signature`, wallet signature for unlock transaction ,by hex encode
+    - `publicKey`, wallet's nep5 account public key, by hex encode
+    - `unlockTxId`, unlock transaction id
+- returns
+  - `block`,  reward block hash
+- example
+
+request
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "nep5_benefitWithdraw",
+  "params": [
+    "f6d7068e3d0caa544e5d95c934e7c6acc8737fb97fb2e6271da9aa86f73e98a6",
+    "64e1398c6f283af81c16f3bf845895f6717ebf34db8ae13f6afc9b844e52a750",
+    {
+      "unsignedRawTx": "d1004504f50278b27520a12c86bba4bb8f03d610e443e87b6a99293de8c00ab4cf85d8edd4a5da1f3b0a51c106756e6c6f636b673d40515dc14c978eddd696497b5229a19897f63001200ea10f459f856cfb4e7df263655be48c61e0a8760000",
+      "signature": "5653a2be8ceb32674d735cd203eaafdda3206e907b050960fd917774c123895ed3dd2d43dd085abd80990f0ca1cc5e7d6122b17ac314e7090c5dbc2b1dff11c5",
+      "publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
+      "unlockTxId": "febf1e2f60b5810a34806dd35d5928e776846f880c2e06544dd2e27da37b1ae8"
+    }
+  ]
+}
+```
+
+response
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result":"b7902600dfc79387b2601edc347b854d55d6b31142e324a4e54ff00a4c519c91"
+}
+```
+
+
+
 ## nep5_getLockInfo
 
 get lock info by transaction id
@@ -233,7 +364,7 @@ response
     - `publicKey`, wallet's nep5 account public key, by hex encode
     - `unlockTxId`, unlock transaction id
 - returns
-  - `string` , if block is `ContractSend`, return neo unlock transaction id  , if block is `ContractReward` , return block hash
+  - `string` , reward block hash
 - example
 
 request
@@ -556,4 +687,5 @@ response
   ]
 }
 ```
+
 
