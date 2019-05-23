@@ -492,8 +492,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
-      "withdrawTime": 0,
+      "withdrawTime": 1557253757,
       "lastModifyTime": 1557209757,
+      "qgas": 23000000000
       "state": "PledgeDone"
     },
     {
@@ -503,8 +504,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "e71d362cb15e2b3cfe061deb4e8796f08742908ce346d755282fa92d5c993643",
-      "withdrawTime": 0,
-      "lastModifyTime": 1557209792,
+      "withdrawTime": 1557253757,
+      "lastModifyTime": 1557209757,
+      "qgas": 24000000000
       "state": "PledgeDone"
     }
   ]
@@ -551,8 +553,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
-      "withdrawTime": 0,
-      "lastModifyTime": 1557215783,
+      "withdrawTime": 1557253757,
+      "lastModifyTime": 1557209757,
+      "qgas": 23000000000
       "state": "PledgeDone"
     },
     {
@@ -562,8 +565,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
-      "withdrawTime": 0,
+      "withdrawTime": 1557253757,
       "lastModifyTime": 1557209757,
+      "qgas": 25000000000
       "state": "PledgeDone"
     }
   ]
@@ -610,8 +614,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
-      "withdrawTime": 0,
-      "lastModifyTime": 1557215783,
+      "withdrawTime": 1557253757,
+      "lastModifyTime": 1557209757,
+      "qgas": 25000000000
       "state": "PledgeDone"
     },
     {
@@ -621,8 +626,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
-      "withdrawTime": 0,
+      "withdrawTime": 1557253757,
       "lastModifyTime": 1557209757,
+      "qgas": 25000000000
       "state": "PledgeDone"
     }
   ]
@@ -669,8 +675,9 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "467efd04938d060722154cc57d3047d408ba8066601acc1ece72ccd5b0566d04",
-      "withdrawTime": 0,
-      "lastModifyTime": 1557215783,
+      "withdrawTime": 1557253757,
+      "lastModifyTime": 1557209757,
+      "qgas": 25000000000
       "state": "PledgeDone"
     },
     {
@@ -680,12 +687,14 @@ response
       "multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
       "pType": "vote",
       "nep5TxId": "bf104e1c4a09b3479eafc2a90f410f3466f2c7f29b58b7a1c9075f17d2198ca9",
-      "withdrawTime": 0,
+      "withdrawTime": 1557253757,
       "lastModifyTime": 1557209757,
+      "qgas": 25000000000
       "state": "PledgeDone"
     }
   ]
 }
 ```
+
 
 
