@@ -34,8 +34,9 @@ pledge state  include
 
 ## benefit pledge
 
-1. call `nep5_benefitpledge` , parameters include pledge info and lock transaction info , return is reward block without signature and work
-2. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
+1. when nep5 txid created,  immediately call `nep5_prePareBenefitPledge`,  parameters include pledge info and lock transaction info , return is true or false,  server only store the parameters . 
+2. when transaction on neo-chain confirmed, call `nep5_benefitpledge` ,  parameters is lock transaction id , return is reward block without signature and work
+3. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
 
 ## benefit withdraw
 
@@ -46,8 +47,9 @@ pledge state  include
 
 ## mintage Pledge
 
-1. call `nep5_mintagePledge` , parameters include mintage params and lock transaction info , return is reward block without signature and work
-2. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
+1. when nep5 txid created,  immediately call `nep5_prePareMintagePledge`,  parameters include mintage params  and lock transaction info , return is true or false,  server only store the parameters . 
+2. when transaction on neo-chain confirmed, call `nep5_mintagePledge` ,  parameters is lock transaction id , return is reward block without signature and work
+3. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
 
 ## mintage withdraw
 
@@ -57,12 +59,11 @@ pledge state  include
 
 # RPC API
 
-## nep5_benefitpledge
+## nep5_prePareBenefitPledge
 
-pledger for benefit , such as `vote`
+store pledge info for benefit 
 
 - parameters
-  
   - `benefitParams`
     - `beneficial`, pledge's beneficial address on qlc chain
     - `amount`, pledge amount
@@ -71,6 +72,52 @@ pledger for benefit , such as `vote`
     - `multiSigAddress`,  multiple signature address
     - `publicKey`,  wallet's nep5 account public key, by hex encode
     - `lockTxId`,  lock transaction ID 
+
+- returns
+  - `bool`  if return `true`,   successfully store the data， or return `false`
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_prePareBenefitPledge",
+	"params": [
+		{
+			"beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
+			"amount": "240000000",
+			"pType": "vote"
+		},
+		{
+			"multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
+			"publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
+			"lockTxId": "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
+		}
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": true
+}
+```
+
+
+
+## nep5_benefitpledge
+
+pledger for benefit 
+
+- parameters
+  
+  - `string`  lock transaction id
   
 - returns
   
@@ -86,16 +133,7 @@ request
 	"id": 3,
 	"method": "nep5_benefitPledge",
 	"params": [
-		{
-			"beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
-			"amount": "240000000",
-			"pType": "vote"
-		},
-		{
-			"multiSigAddress": "AH7E3oeRbN6EBp2dmf6EBE8sBoMiwkJqG6",
-			"publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
-			"lockTxId": "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
-		}
+	    "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
 	]
 }
 ```
@@ -191,13 +229,9 @@ response
 
 
 
+## nep5_prePareMintagePledge
 
-
-
-
-## nep5_mintagePledge
-
-pledger for mintage
+store pledge info for mintage 
 
 - parameters
   - `MintagePledgeParams`
@@ -211,7 +245,7 @@ pledger for mintage
     - `publicKey`,  wallet's nep5 account public key, by hex encode
     - `lockTxId`,  lock transaction ID 
 - returns
-  - `block` reward block without sign and work
+  - `bool`   if return `true`,   successfully store the data， or return `false`
 - example
 
 request
@@ -220,7 +254,7 @@ request
 {
 	"jsonrpc": "2.0",
 	"id": 3,
-	"method": "nep5_mintagePledge",
+	"method": "nep5_prePareMintagePledge",
 	"params": [
 		{
 			"beneficial": "qlc_1u1d7mgo8hq5nad8jwesw6azfk53a31ge5minwxdfk8t1fqknypqgk8mi3z7",
@@ -234,6 +268,41 @@ request
 			"publicKey": "03d0219db0282dcc8170842d17a47a8dc79784c6894537006475542e8aba7887ab",
 			"lockTxId": "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
 		}
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": true
+}
+```
+
+
+
+## nep5_mintagePledge
+
+pledger for mintage
+
+- parameters
+  - `string` lock transaction id
+- returns
+  - `block` reward block without sign and work
+- example
+
+request
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "nep5_mintagePledge",
+	"params": [
+		  "cdd66670fe05305adfa680abd8bd478a4e7312736d39bf17840e54277df1da05"
 	]
 }
 ```
@@ -695,6 +764,3 @@ response
   ]
 }
 ```
-
-
-
