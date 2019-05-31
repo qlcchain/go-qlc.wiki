@@ -772,3 +772,52 @@ response
   ]
 }
 ```
+
+
+
+
+
+## ledger_pledgeInfoByTransactionID
+
+- parameters
+  - `string` , transaction id
+- returns
+  - `pledgeinfo`  pledge info 
+- example
+
+request
+
+```go
+{
+	"jsonrpc": "2.0",
+	"id": 3,
+	"method": "ledger_pledgeInfoByTransactionID",
+	"params": [
+		"d8e8a389048bb12cc3ef4dd9c0a2c1d26fd06ef6606f20a799022a2d7f3050d6"
+	]
+}
+```
+
+response
+
+```go
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "beneficial": "qlc_18mbwzt7kjks1ydzk53hw6xropyz3mb4dgwq75tyzy4pcuc4mso1635mfdfz",
+    "pledge": "qlc_3hw8s1zubhxsykfsq5x7kh6eyibas9j3ga86ixd7pnqwes1cmt9mqqrngap4",
+    "amount": "1500000000",
+    "multiSigAddress": "AGMpXWdRvFJc1vCVN7vSS9aXwN83pbdYkC",
+    "pType": "mintage",
+    "nep5TxId": "d8e8a389048bb12cc3ef4dd9c0a2c1d26fd06ef6606f20a799022a2d7f3050d6",
+    "pledgeTime": 1559220017,
+    "withdrawTime": 1559220695,
+    "lastModifyTime": 1559220925,
+    "qgas": 0,
+    "state": "WithdrawDone"
+  }
+}
+```
+
+
