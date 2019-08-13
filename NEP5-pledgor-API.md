@@ -35,7 +35,7 @@ pledge state  include
 ## benefit pledge
 
 1. when nep5 txid created,  immediately call `nep5_prePareBenefitPledge`,  parameters include pledge info and lock transaction info , return is true or false,  server only store the parameters . 
-2. when transaction on neo-chain confirmed, call `nep5_benefitpledge` ,  parameters is lock transaction id , return is reward block without signature and work
+2. when transaction on neo-chain confirmed, call `nep5_benefitPledge` ,  parameters is lock transaction id , return is reward block without signature and work
 3. call `ledger_process` , parameter include reward block with signature and work , lock transaction id , return is block hash
 
 ## benefit withdraw
@@ -111,7 +111,7 @@ response
 
 
 
-## nep5_benefitpledge
+## nep5_benefitPledge
 
 pledger for benefit 
 
