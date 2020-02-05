@@ -1,5 +1,7 @@
 # Settlement 
 
+> update @ 2020/02/05
+
 ## Backgroud
 
 In order to simplify the settlement smart contract, we plan to implement a settlement smart contract template to generate different settlement smart contracts without writing any code. As settlement portal(front end), I am able to generate smart contract by the contract tempalte RPC interfaces.
@@ -28,19 +30,15 @@ notic:
 #### Data structure
 
 ```go
-// Contractor 
-type Contractor struct {
-	Address types.Address `msg:"a,extension" json:"address"`
-	Name    string        `msg:"n" json:"name"`
-}
-
 type CreateContractParam struct {
-	PartyA      Contractor       `msg:"pa,extension" json:"partyA"`
-	PartyB      Contractor       `msg:"pb,extension" json:"partyB"`
-	PreHash     types.Hash       `msg:"pre,extension" json:"previous"`
+	PartyA      types.Address    `msg:"pa,extension" json:"partyA"`
+	PartyAName  string           `msg:"an" json:"partyAName"`
+	PartyB      types.Address    `msg:"pb,extension" json:"partyB"`
+	PartyBName  string           `msg:"bn" json:"partyBName"`
+	Previous    types.Hash       `msg:"pre,extension" json:"previous"`
 	ServiceId   string           `msg:"s" json:"serviceId"`
-	MCC         int              `msg:"mcc,extension" json:"mcc"`
-	MNC         int              `msg:"mnc,extension" json:"mnc"`
+	MCC         uint64           `msg:"mcc" json:"mcc"`
+	MNC         uint64           `msg:"mnc" json:"mnc"`
 	TotalAmount uint64           `msg:"t" json:"totalAmount"`
 	UnitPrice   uint64           `msg:"u" json:"unitPrice"`
 	Currency    string           `msg:"c" json:"currency"`
@@ -48,16 +46,30 @@ type CreateContractParam struct {
 	SignatureA  *types.Signature `msg:"sa,extension" json:"signatureA"`
 }
 
+// cabi.ContractParam
 type ContractParam struct {
 	CreateContractParam
 	ConfirmDate int64            `msg:"t2" json:"confirmDate"`
 	SignatureB  *types.Signature `msg:"sb,extension" json:"signatureB,omitempty"`
 }
 
+// cabi.SignContract
+type SignContract struct {
+	ContractAddress types.Address   `msg:"a,extension" json:"contractAddress"`
+	ConfirmDate     int64           `msg:"cd" json:"confirmDate"`
+	SignatureB      types.Signature `msg:"sb,extension" json:"signatureB"`
+}
+
+// SignContractParam for confirm contract which created by PartyA
+type SignContractParam struct {
+	cabi.SignContract
+	Address types.Address // PartyB address
+}
+
 // SettlementContract settlement contract for RPC
 type SettlementContract struct {
-	abi.ContractParam               //contract params
-	Address           types.Address // settlement smart contract address
+	cabi.ContractParam               //contract params
+	Address            types.Address // settlement smart contract address
 }
 
 ```
@@ -69,18 +81,29 @@ type SettlementContract struct {
     ```go
     // GetCreateContractBlock
     // generate ContractSend block to call smart contract for generating settlement contract as PartyA
-    // @param addr common settlement smart contract address
     // @param param smart contract params
     // @return state block to be processed
-    func GetCreateContractBlock(addr *types.Address, param *abi.CreateContractParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetCreateContractBlock(param *cabi.CreateContractParam) (*types.StateBlock, error) {}
 
     // GetSignContractBlock
     // generate ContractSend block to call smart contract for signing settlement contract as PartyB
     // smart contract address = hash(*abi.CreateContractParam)
-    // param.SignatureB = sign(hash(*abi.CreateContractParam) + param.ConfirmDate)
-    // @param param sign settlement contract address created by PartyA
+    // param.SignatureB = sign(smart contract address + param.ConfirmDate)
+    // @param param sign settlement contract param created by PartyA
     // @return state block(without signature) to be processed
-    func GetSignContractBlock(param *abi.ContractParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetSignContractBlock(param *SignContractParam) (*types.StateBlock, error) {}
+
+    // GetContractRewardsBlock generate create contract rewords block by contract send block hash
+    // pair of `GetCreateContractBlock`
+    // @param send contract send block hash
+    // @return contract rewards block
+    func (s *SettlementAPI) GetContractRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
+
+    // GetSignRewardsBlock generate create contract rewords block by contract send block hash
+    // pair of `GetSignContractBlock`
+    // @param send contract send block hash
+    // @return contract rewards block
+    func (s *SettlementAPI) GetSignRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
     ```
 
 - for query contract data
@@ -105,7 +128,14 @@ type SettlementContract struct {
     // @param count max settlement contract records size
     // @param offset offset of all settlement contract records(optional)
     // @return all settlement contract as PartyB
-    func (s *SettlementAPI) GetContractsAsPartyB(addr *types.Address, count int, offset *int) ([]*SettlementContract, error) {}
+    func (s *SettlementAPI) GetContractsAsPartyB(addr *types.Address, count int, offset *int) ([]*SettlementContract, error) {} 
+    ```
+- util
+    
+    ```go
+    // ToAddress convert CreateContractParam to smart contract address
+    // hash(cabi.CreateContractParam)
+    func (s *SettlementAPI) ToAddress(param *cabi.CreateContractParam) (types.Address, error) {}
     ```
 
 ## Process CDR
