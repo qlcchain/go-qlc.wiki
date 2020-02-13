@@ -1,6 +1,9 @@
 # Settlement 
 
-> update @ 2020/02/05
+- update data structure
+- add more query interface
+
+> update @ 2020/02/13
 
 ## Backgroud
 
@@ -30,22 +33,42 @@ notic:
 #### Data structure
 
 ```go
-type CreateContractParam struct {
-	PartyA      types.Address    `msg:"pa,extension" json:"partyA"`
-	PartyAName  string           `msg:"an" json:"partyAName"`
-	PartyB      types.Address    `msg:"pb,extension" json:"partyB"`
-	PartyBName  string           `msg:"bn" json:"partyBName"`
-	Previous    types.Hash       `msg:"pre,extension" json:"previous"`
-	ServiceId   string           `msg:"s" json:"serviceId"`
-	MCC         uint64           `msg:"mcc" json:"mcc"`
-	MNC         uint64           `msg:"mnc" json:"mnc"`
-	TotalAmount uint64           `msg:"t" json:"totalAmount"`
-	UnitPrice   uint64           `msg:"u" json:"unitPrice"`
-	Currency    string           `msg:"c" json:"currency"`
-	SignDate    int64            `msg:"t1" json:"signDate"`
-	SignatureA  *types.Signature `msg:"sa,extension" json:"signatureA"`
+
+type Contractor struct {
+	Address types.Address `json:"address"`
+	Name    string        `json:"name"`
 }
 
+type ContractService struct {
+	ServiceId   string  `json:"serviceId" validate:"nonzero"`
+	Mcc         uint64  `json:"mcc"`
+	Mnc         uint64  `json:"mnc"`
+	TotalAmount uint64  `json:"totalAmount" validate:"min=1"`
+	UnitPrice   float64 `son:"unitPrice" validate:"nonzero"`
+	Currency    string  `json:"currency" validate:"nonzero"`
+}
+
+type CreateContractParam struct {
+	PartyA    Contractor        `json:"partyA"`
+	PartyB    Contractor        `json:"partyB"`
+	Previous  types.Hash        `json:"previous"`
+	Services  []ContractService `json:"services"`
+	SignDate  int64             `json:"signDate"`
+	StartDate int64             `json:"startDate"`
+	EndData   int64             `json:"endData"`
+}
+```
+
+```go
+type SignContractParam struct {
+	ContractAddress types.Address `json:"contractAddress"`
+	ConfirmDate     int64         `json:"confirmDate"`
+	Address         types.Address // PartyB address
+}
+
+```
+
+```go
 // cabi.ContractParam
 type ContractParam struct {
 	CreateContractParam
@@ -53,25 +76,50 @@ type ContractParam struct {
 	SignatureB  *types.Signature `msg:"sb,extension" json:"signatureB,omitempty"`
 }
 
-// cabi.SignContract
-type SignContract struct {
-	ContractAddress types.Address   `msg:"a,extension" json:"contractAddress"`
-	ConfirmDate     int64           `msg:"cd" json:"confirmDate"`
-	SignatureB      types.Signature `msg:"sb,extension" json:"signatureB"`
-}
-
-// SignContractParam for confirm contract which created by PartyA
 type SignContractParam struct {
-	cabi.SignContract
-	Address types.Address // PartyB address
+	ContractAddress types.Address `json:"contractAddress"`
+	ConfirmDate     int64         `json:"confirmDate"`
+	Address         types.Address 
 }
+```
 
+```go
 // SettlementContract settlement contract for RPC
 type SettlementContract struct {
-	cabi.ContractParam               //contract params
-	Address            types.Address // settlement smart contract address
+	CreateContractParam
+	PreStops    []string       `json:"preStops"`
+	NextStops   []string       `json:"nextStops"`
+	ConfirmDate int64          `json:"confirmDate"`
+	Status      ContractStatus `json:"status"`
+	Address     types.Address  `json:"address"`
+}
+```
+
+```go
+type StopParam struct {
+	ContractAddress types.Address `json:"contractAddress"`
+	StopName        string        `json:"stopName" validate:"nonzero"`
+	Address         types.Address `json:"address"` //user address
 }
 
+type UpdateStopParam struct {
+	ContractAddress types.Address `json:"contractAddress"`
+	StopName        string        `json:"stopName" validate:"nonzero"`
+	New             string        `json:"newName" validate:"nonzero"`
+	Address         types.Address `json:"address"`
+}
+```
+
+```go
+type SettlementCDR struct {
+	CDRParam
+	From types.Address `json:"from"`
+}
+
+type CDRStatus struct {
+	Params []SettlementCDR  `json:"params"`
+	Status SettlementStatus `json:"status"`
+}
 ```
 
 #### RPC
@@ -105,6 +153,25 @@ type SettlementContract struct {
     // @return contract rewards block
     func (s *SettlementAPI) GetSignRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
     ```
+- for add/remove/update previous and next stops
+
+    ```go
+    // previous stop,only can be changed by PartyB
+    func (s *SettlementAPI) GetAddPreStopBlock(param *StopParam) (*types.StateBlock, error){}
+    func (s *SettlementAPI) GetAddPreStopRewardsBlock(send *types.Hash) (*types.StateBlock, error){}
+    func (s *SettlementAPI) GetRemovePreStopBlock(param *StopParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetRemovePreStopRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetUpdatePreStopBlock(param *UpdateStopParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetUpdatePreStopRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
+    
+    // next stop,only can be changed by PartyA
+    func (s *SettlementAPI) GetAddNextStopBlock(param *StopParam) (*types.StateBlock, error){}
+    func (s *SettlementAPI) GetAddNextStopRewardsBlock(send *types.Hash) (*types.StateBlock, error){}
+    func (s *SettlementAPI) GetRemoveNextStopBlock(param *StopParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetRemoveNextStopRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetUpdateNextStopBlock(param *UpdateStopParam) (*types.StateBlock, error) {}
+    func (s *SettlementAPI) GetUpdateNextStopRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
+    ```
 
 - for query contract data
 
@@ -129,6 +196,27 @@ type SettlementContract struct {
     // @param offset offset of all settlement contract records(optional)
     // @return all settlement contract as PartyB
     func (s *SettlementAPI) GetContractsAsPartyB(addr *types.Address, count int, offset *int) ([]*SettlementContract, error) {} 
+
+    // GetAllContracts query all settlement contracts
+    // @param count max settlement contract records size
+    // @param offset offset of all settlement contract records(optional)
+    // @return all settlement contracts
+    func (s *SettlementAPI) GetAllContracts(count int, offset *int) ([]*SettlementContract, error) {}
+    ```
+
+- for query settlement result
+
+    ```go
+    // GetAllCDRStatus get all cdr status of the specific settlement smart contract
+    // @param addr settlement smart contract
+    // @param count max settlement contract records size
+    // @param offset offset of all settlement contract records(optional)
+    func (s *SettlementAPI) GetAllCDRStatus(addr *types.Address, count int, offset *int) ([]*cabi.CDRStatus, error){}
+
+    // GetCDRStatus get CDRstatus by settlement smart contract address and CDR hash
+    // @param addr settlement smart contract address
+    // @param hash CDR data hash
+    func (s *SettlementAPI) GetCDRStatus(addr *types.Address, hash types.Hash) (*cabi.CDRStatus, error) {}
     ```
 - util
     
@@ -148,51 +236,32 @@ type SettlementContract struct {
 #### Data structure
 
 ```go
-// abi.CDRParam
-type CDRParam struct {
-    smsDt        string
-    messageID    string
-    sender       string
-    destination  string
-    dstCountry   string
-    dstOperator  string
-    dstMcc       string
-    dstMnc       string
-    sellPrice    float64
-    sellCurrency string
-    //connection         string
-    customerName  string
-    customerID    string
-    sendingStatus string
-    dlrStatus     string
-    //clientIp           string
-    //failureCode        string
-    //dlrDt              string
-    //buyPrice           float64
-    //buyCurrency        string
-    //mnpPrice           string
-    //mnpCurrency        string
-    //supplierGateName   string
-    //supplierGateID     string
-    //supplierCustomerID string
-    //briefMessage       string
-    //foreignMessageID   string
-}
 
-// TODO: to be confirmed
 type CDRParam struct {
-    abi.CDRParam
+	ContractAddress types.Address `json:"contractAddress"`
+	Index           uint64        `json:"index" validate:"min=1"`
+	SmsDt           int64         `json:"smsDt" validate:"min=1"`
+	Sender          string        `json:"sender" validate:"nonzero"`
+	Destination     string        `json:"destination" validate:"nonzero"`
+	SendingStatus   SendingStatus `json:"sendingStatus" `
+	DlrStatus       DLRStatus     `json:"dlrStatus"`
+	PreStop         string        `json:"preStop" `
+	NextStop        string        `json:"nextStop" `
 }
 ```
 
 #### RPC
 
 ```go
+
 // GetProcessCDRBlock save CDR data for the settlement
 // @param addr settlement smart contract address
 // @param params CDR params to be processed
 // @return contract send block to be processed
 func (s *SettlementAPI) GetProcessCDRBlock(addr *types.Address, params []*CDRParam) ([]*types.StateBlock, error) { }
+
+//
+func (s *SettlementAPI) GetProcessCDRRewardsBlock(send *types.Hash) (*types.StateBlock, error) {}
 ```
 
 ## Generate reports data structure and interface
