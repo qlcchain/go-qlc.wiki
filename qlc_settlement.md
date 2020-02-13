@@ -63,7 +63,7 @@ type CreateContractParam struct {
 type SignContractParam struct {
 	ContractAddress types.Address `json:"contractAddress"`
 	ConfirmDate     int64         `json:"confirmDate"`
-	Address         types.Address // PartyB address
+	Address         types.Address
 }
 
 ```
