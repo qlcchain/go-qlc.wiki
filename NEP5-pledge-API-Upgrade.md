@@ -26,7 +26,7 @@ client can call `ledger_processAsync` first, and get a unique id from the respon
 
 - parameters
 
-  - parameters are same as `ledger_process` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#ledger_process)
+  - parameters are same as `ledger_process` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#ledger_process)
 - returns
 
   - `string` , unique id
@@ -91,7 +91,7 @@ response:
   - `string`  , unique id from `ledger_processAsync`
 - returns
 
-  - returns are same as `ledger_process` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#ledger_process)， if result is empty string and no error return,  means that  server is still executing and no results have been produced yet, so client should call `ledger_processCheck` again later.
+  - returns are same as `ledger_process` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#ledger_process)， if result is empty string and no error return,  means that  server is still executing and no results have been produced yet, so client should call `ledger_processCheck` again later.
 
 - example
 
@@ -135,7 +135,7 @@ or
 ### nep5_benefitPledgeAsync
 
 - parameters
-  - parameters are same as `nep5_benefitPledge` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#nep5_benefitpledge)
+  - parameters are same as `nep5_benefitPledge` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#nep5_benefitpledge)
 - returns
   - `string` unique id
 - example
@@ -172,7 +172,7 @@ response
   - `string`  , unique id from `nep5_benefitPledgeAsync`
 - returns
 
-  - returns are same as `nep5_benefitPledge` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#nep5_benefitpledge),  if result is empty string and no error return,  means that  server is still executing and no results have been produced yet, so client should call `nep5_benefitPledgeCheck` again later.
+  - returns are same as `nep5_benefitPledge` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#nep5_benefitpledge),  if result is empty string and no error return,  means that  server is still executing and no results have been produced yet, so client should call `nep5_benefitPledgeCheck` again later.
 
 - example
 
@@ -224,7 +224,7 @@ response:
 
 Most of the timeout situations occur during withdraw operate , and the relevant API is `ledger_process`, so  call  `ledger_process` should change to call `ledger_processAsync` and `ledger_processCheck`
 
-the withdraw flow can change to :  (the original operation is [link](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#benefit-withdraw))
+the withdraw flow can change to :  (the original operation is [link](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#benefit-withdraw))
 
 - `nep5_benefitWithdraw`
 - `ledger_processAsync`
@@ -238,7 +238,7 @@ BenefitPledge operation  has problems sometimes , but not sure if it is a timeou
 
 the relevant API is `nep5_benefitPledge`, so  call  `nep5_benefitPledge` should change to call `nep5_benefitPledgeAsync` and `nep5_benefitPledgeCheck`
 
-the pledge flow can change to :  (the original operation is [link](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledgor-API#benefit-pledge))
+the pledge flow can change to :  (the original operation is [link](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#benefit-pledge))
 
 - `nep5_prePareBenefitPledge`
 - `nep5_benefitPledgeAsync`
