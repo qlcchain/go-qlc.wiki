@@ -10,7 +10,7 @@ The main modification is to change the above interface from synchronous call to 
 
 like `ledger_process`,  synchronous operation is that the client initiates a request, and then waits for the response until a result is returned. 
 
-If  use asynchronous operation, client can get response immediately. first,  client  gets a unique id but not the real processing results, because at this time the server has not completed the processing .   Then,  client can query the real result by this unique id later (maybe 10 seconds)
+If  use asynchronous operation, client can get response immediately. first,  client  gets a unique id but not the real processing results, because at this time the server has not completed the processing .   Then,  client can query the real result by this unique id later (maybe 10 seconds later)
 
 
 
