@@ -192,7 +192,7 @@ response
 
   - returns are same as `nep5_benefitPledge` , see [detail](https://github.com/qlcchain/go-qlc/wiki/NEP5-pledge-API#nep5_benefitpledge), 
   - if no error return , means  execute successfully and get the right response
-	- if return error and  error is `NotCompleted`,  means that  server is still executing and no results have been produced yet, so client should call `ledger_processCheck` again later.  if error is not `NotCompleted` , means  exception occurred and execution failed
+	- if return error and  error is `NotCompleted`,  means that  server is still executing and no results have been produced yet, so client should call `nep5_benefitPledgeCheck` again later.  if error is not `NotCompleted` , means  exception occurred and execution failed
 
 - example
 
