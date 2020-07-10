@@ -209,6 +209,7 @@ request:
 
 response:
 
+- no error return, means  execution is complete and successful
 ```
 {
     "jsonrpc": "2.0",
@@ -235,6 +236,32 @@ response:
     }
 }
 ```
+
+- error return and error is `NotCompleted`, means execution is  not complete, should call  `nep5_benefitPledgeCheck` again
+```
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+    "code": -32000,
+    "message": "NotCompleted"
+  }
+}
+```
+
+- error return and error is not  `NotCompleted`, means execution fail
+
+```
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+    "code": -32000,
+    "message": "process pledge send block error"
+  }
+}
+```
+
 
 
 
